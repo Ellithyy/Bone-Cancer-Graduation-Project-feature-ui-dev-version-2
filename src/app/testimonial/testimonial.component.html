@@ -1,0 +1,37 @@
+<section id="testimonials" class="section">
+    <div #sectionContent class="container">
+      <h2 class="text-center fade-in">Success Stories</h2>
+      <p class="text-center subtitle fade-in">Hear from medical professionals and patients who've experienced the difference</p>
+      
+      <div class="testimonials-container fade-in">
+        <div class="testimonial-slider" [style.transform]="'translateX(' + (-currentSlide * 100) + '%)'">
+          <div *ngFor="let testimonial of testimonials" class="testimonial-slide">
+            <div class="testimonial-card card">
+              <div class="quote-icon">"</div>
+              <p class="testimonial-quote">{{ testimonial.quote }}</p>
+              <div class="testimonial-author">
+                <img [src]="testimonial.image" [alt]="testimonial.author" class="author-image">
+                <div class="author-info">
+                  <h4>{{ testimonial.author }}</h4>
+                  <p>{{ testimonial.role }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="slider-controls">
+          <button class="slider-arrow prev" (click)="prevSlide()" [disabled]="currentSlide === 0">←</button>
+          <div class="slider-dots">
+            <span 
+              *ngFor="let dot of testimonials; let i = index" 
+              class="slider-dot"
+              [class.active]="currentSlide === i"
+              (click)="goToSlide(i)">
+            </span>
+          </div>
+          <button class="slider-arrow next" (click)="nextSlide()" [disabled]="currentSlide === testimonials.length - 1">→</button>
+        </div>
+      </div>
+    </div>
+  </section>

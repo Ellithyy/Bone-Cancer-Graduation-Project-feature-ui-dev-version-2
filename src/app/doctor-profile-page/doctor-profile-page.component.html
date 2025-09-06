@@ -1,0 +1,8 @@
+<div *ngIf="doctorData">
+  <h2>{{ doctorData.fullName }}</h2>
+  <p><strong>Specialty:</strong> {{ doctorData.specialty }}</p>
+  <p><strong>Email:</strong> {{ doctorData.email }}</p>
+  <p><strong>Phone:</strong> {{ doctorData.phone }}</p>
+  <p><strong>Bio:</strong> {{ doctorData.bio }}</p>
+  <p><strong>Rating:</strong> {{ doctorData.rating || 'N/A' }}</p>
+</div>

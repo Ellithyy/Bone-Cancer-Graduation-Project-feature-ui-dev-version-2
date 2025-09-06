@@ -1,0 +1,55 @@
+<div class="min-h-screen bg-gray-50 p-6">
+    <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg p-6">
+      <h2 class="text-2xl font-bold text-blue-700 mb-4">🩺 Diagnosis Report</h2>
+  
+      <div *ngIf="isLoading" class="text-gray-500">Loading...</div>
+  
+      <div *ngIf="errorMessage" class="text-red-600 font-medium">
+        {{ errorMessage }}
+      </div>
+  
+      <div *ngIf="diagnosisData && !isLoading" class="space-y-4">
+        
+        <!-- Patient Info -->
+        <div>
+          <h3 class="text-lg font-semibold text-gray-700 border-b pb-1 mb-2">👤 Patient Information</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700">
+            <p><strong>Name:</strong> {{ diagnosisData.patientName }}</p>
+            <p><strong>Phone:</strong> {{ diagnosisData.phone || 'N/A' }}</p>
+            <p><strong>Age:</strong> {{ diagnosisData.age }}</p>
+            <p><strong>User ID:</strong> {{ diagnosisData.userId }}</p>
+          </div>
+        </div>
+  
+        <!-- Diagnosis Info -->
+        <div>
+          <h3 class="text-lg font-semibold text-gray-700 border-b pb-1 mb-2">📄 Diagnosis Details</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700">
+            <p><strong>Cancer Type:</strong> {{ diagnosisData.result.cancerType }}</p>
+            <p><strong>Stage:</strong> {{ diagnosisData.result.cancerStage }}</p>
+            <p><strong>Location:</strong> {{ diagnosisData.result.cancerLocation }}</p>
+            <p><strong>Confidence:</strong> {{ diagnosisData.result.confidence * 100 | number:'1.1-1' }}%</p>
+          </div>
+        </div>
+  
+        <!-- Suggested Treatments -->
+        <div *ngIf="diagnosisData.suggestedTreatments?.length">
+          <h3 class="text-lg font-semibold text-gray-700 border-b pb-1 mb-2">💊 Suggested Treatments</h3>
+          <ul class="list-disc list-inside text-sm text-gray-700">
+            <li *ngFor="let t of diagnosisData.suggestedTreatments">{{ t }}</li>
+          </ul>
+        </div>
+  
+        <!-- Meta Info -->
+        <div>
+          <h3 class="text-lg font-semibold text-gray-700 border-b pb-1 mb-2">📦 Additional Info</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700">
+            <p><strong>Status:</strong> {{ diagnosisData.status }}</p>
+            <p><strong>Source:</strong> {{ diagnosisData.source }}</p>
+            <p><strong>Sent At:</strong> {{ diagnosisData.sentAt?.toDate() | date:'short' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

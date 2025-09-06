@@ -1,0 +1,120 @@
+<div class="background-container"></div>
+<div class="flex flex-col min-h-screen content-wrapper">
+  <!-- Main Content -->
+  <main class="flex-grow container mx-auto px-4 py-8 md:py-12 max-w-7xl">
+    <!-- Welcome Section with Glass Morphism -->
+    <section class="mb-8 md:mb-12 backdrop-blur-sm bg-white/30 p-6 rounded-2xl border border-white/20 shadow-lg">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold text-[#1a1a1a] tracking-tight">Welcome back, {{ UserName }}!</h2>
+          <p class="text-gray-600 font-medium mt-2 text-sm md:text-base">
+            Manage your scans, view history, and connect with your doctor.
+          </p>
+        </div>
+<img
+  *ngIf="profileImageUrl"
+  [src]="profileImageUrl"
+  alt="Profile"
+  class="w-10 h-10 rounded-full border-2 border-white shadow-md"
+/>
+      </div>
+    </section>
+
+    <!-- Carousel Section with Parallax Effect -->
+    <section class="mb-12 group relative overflow-hidden rounded-2xl shadow-2xl transition-all duration-500 hover:shadow-xl">
+      <div #carousel class="relative rounded-2xl overflow-hidden" data-carousel="static">
+        <div class="relative h-96 md:h-[500px] transition-transform duration-700 ease-in-out group-hover:scale-[1.01]" data-carousel-inner>
+          <div class="block duration-700 ease-in-out" data-carousel-item>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-20"></div>
+            <img src="assets/sarcoma-awareness-month.jpg" class="object-cover w-full h-full transform transition-transform duration-1000 group-hover:scale-105" alt="Slide 1" />
+            <div class="absolute bottom-8 left-8 z-30 text-white max-w-md">
+              <h3 class="text-2xl font-bold mb-2">Sarcoma Awareness Month</h3>
+              <p class="text-sm opacity-90">Learn about early detection and prevention methods</p>
+            </div>
+          </div>
+          <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-20"></div>
+            <img src="assets/methods-of-cancer-treatment.png" class="object-cover w-full h-full transform transition-transform duration-1000 group-hover:scale-105" alt="Slide 2" />
+            <div class="absolute bottom-8 left-8 z-30 text-white max-w-md">
+              <h3 class="text-2xl font-bold mb-2">Treatment Options</h3>
+              <p class="text-sm opacity-90">Explore the latest advancements in cancer treatment</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indicators -->
+        <div class="flex absolute bottom-6 left-1/2 transform -translate-x-1/2 z-30 space-x-2" data-carousel-indicators>
+          <button type="button" class="w-3 h-3 rounded-full bg-white/80 hover:bg-white focus:bg-white transition-all duration-300"></button>
+          <button type="button" class="w-3 h-3 rounded-full bg-white/80 hover:bg-white focus:bg-white transition-all duration-300"></button>
+        </div>
+
+        <!-- Enhanced Controls -->
+        <button type="button"
+          class="flex absolute top-1/2 left-3 z-40 items-center justify-center w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 focus:outline-none transition-all duration-300 transform hover:scale-110 group"
+          data-carousel-prev>
+          <svg class="w-6 h-6 text-white group-hover:text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button type="button"
+          class="flex absolute top-1/2 right-3 z-40 items-center justify-center w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 focus:outline-none transition-all duration-300 transform hover:scale-110 group"
+          data-carousel-next>
+          <svg class="w-6 h-6 text-white group-hover:text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Features Grid with Floating Effect -->
+    <!-- ... (previous HTML remains the same until the features section) -->
+
+    <!-- Features Grid with Floating Effect -->
+    <section class="bg-indigo-200/50 backdrop-blur-sm rounded-2xl p-6 border border-white/20 shadow-lg">
+      <div class="grid grid-cols-1 gap-6">
+        <div *ngFor="let feature of features" 
+             [class]="feature.fullWidth ? 'col-span-2' : ''"
+             class="bg-white rounded-xl border border-white/30 shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-300 p-6 flex flex-col relative overflow-hidden group">
+          <!-- Floating decoration -->
+          <div class="absolute -top-10 -right-10 w-20 h-20 rounded-full opacity-20"
+            [style.backgroundColor]="feature.iconColor"></div>
+          
+          <!-- Icon with depth effect -->
+          <div
+            class="relative z-10 rounded-xl w-14 h-14 flex items-center justify-center shadow-lg mb-4 transition-all duration-300 group-hover:shadow-md group-hover:-translate-y-1"
+            [style.backgroundColor]="feature.iconColor"
+            [style.boxShadow]="'0 4px 15px ' + feature.iconColor + '80'">
+            <div [innerHTML]="feature.icon" class="text-white text-2xl"></div>
+          </div>
+
+          <!-- Title with subtle underline -->
+          <h3 class="text-xl font-semibold text-[#1a1a1a] mb-3 relative pb-2">
+            {{ feature.title }}
+            <span class="absolute bottom-0 left-0 w-10 h-0.5 rounded-full" 
+                   [style.backgroundColor]="feature.iconColor"></span>
+          </h3>
+
+          <!-- Description -->
+          <p class="text-sm text-gray-600 mb-6 leading-relaxed">
+            {{ feature.description }}
+          </p>
+
+          <!-- Animated Button -->
+          <button (click)="navigate(feature.path)"
+            class="mt-auto relative overflow-hidden py-3 px-6 bg-[#6875E7] text-white font-medium rounded-lg hover:bg-indigo-700 transition-all duration-300 group-hover:shadow-md">
+            <span class="relative z-10 flex items-center justify-center">
+              {{ feature.buttonText }}
+              <svg class="ml-2 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </span>
+            <span class="absolute inset-0 bg-gradient-to-r from-[#6875E7] to-[#aab2f2] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+<!-- ... (rest of the HTML remains the same) -->
+  </main>
+</div>
+<app-footer></app-footer>

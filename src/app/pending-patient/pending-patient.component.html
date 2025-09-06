@@ -1,0 +1,473 @@
+<!-- pending-patient.component.html -->
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <header class="bg-white shadow">
+    <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900 flex items-center">
+            <svg class="w-8 h-8 mr-3 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+            </svg>
+            Bone Cancer Diagnosis Review
+          </h1>
+          <p class="mt-1 text-sm text-gray-500">Review and manage bone cancer diagnosis requests</p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button (click)="setupRequestListener()" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            <svg class="-ml-1 mr-2 h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" />
+            </svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+    <!-- Filters -->
+    <div class="bg-white shadow rounded-lg p-6 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Search -->
+        <div>
+          <label for="search" class="block text-sm font-medium text-gray-700 mb-1">Search</label>
+          <div class="mt-1 relative rounded-md shadow-sm">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <input type="text" id="search" [(ngModel)]="searchQuery" (ngModelChange)="onSearchChange()" class="focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 sm:text-sm border-gray-300 rounded-md py-2" placeholder="Search patients or bones">
+          </div>
+        </div>
+
+        <!-- Status Filter -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+          <div class="flex space-x-2">
+            <button *ngFor="let tab of ['all', 'pending', 'reviewing', 'modified']" 
+                    [class]="activeTab === tab ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-50'"
+                    (click)="onTabChange(tab)"
+                    class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+              {{ tab === 'all' ? 'All' : (tab | titlecase) }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Priority Filter -->
+        <div>
+          <label for="priority" class="block text-sm font-medium text-gray-700 mb-1">Priority</label>
+          <select id="priority" [(ngModel)]="priorityFilter" (ngModelChange)="onPriorityChange()" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+            <option value="all">All Priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="bg-white shadow rounded-lg p-8 text-center">
+      <div class="flex justify-center">
+        <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-500"></div>
+      </div>
+      <p class="mt-4 text-gray-600">Loading bone cancer diagnosis requests...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && filteredRequests.length === 0" class="bg-white shadow rounded-lg overflow-hidden">
+      <div class="p-8 text-center">
+        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <h3 class="mt-2 text-lg font-medium text-gray-900">No bone cancer cases found</h3>
+        <p class="mt-1 text-sm text-gray-500">There are currently no bone cancer diagnosis requests matching your filters.</p>
+      </div>
+    </div>
+
+    <!-- Request List -->
+    <div *ngIf="!isLoading && filteredRequests.length > 0" class="grid gap-6">
+      <div *ngFor="let request of filteredRequests" class="bg-white shadow rounded-lg overflow-hidden">
+        <!-- Card Header -->
+        <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+          <div class="flex items-center space-x-4">
+            <div class="flex-shrink-0">
+              <img class="h-12 w-12 rounded-full" [src]="request.patientPhoto || 'assets/default-patient.png'" alt="Patient photo">
+            </div>
+            <div>
+              <h3 class="text-lg font-medium text-gray-900">{{ request.patientName }}</h3>
+              <p class="text-sm text-gray-500">Submitted {{ formatDate(request.createdAt) }}</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium" [class]="getPriorityBadgeClass(request.priority || 'medium')">
+              {{ getPriorityIcon(request.priority || 'medium') }} {{ (request.priority || 'medium') | titlecase }}
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium" [class]="getStatusBadgeClass(request.status)">
+              {{ getStatusIcon(request.status) }} {{ request.status | titlecase }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="px-6 py-4">
+          <!-- Scan Image -->
+          <div class="mb-6" *ngIf="request.diagnosisData?.imageUrl">
+            <div class="flex justify-between items-center mb-3">
+              <h4 class="text-md font-medium text-gray-900">Scan Image</h4>
+              <button 
+                (click)="openScanDialog(request.diagnosisData!.imageUrl!)"
+                class="inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                View Scan
+              </button>
+            </div>
+          </div>
+
+          <!-- Diagnosis Summary -->
+          <div class="mb-6">
+            <h4 class="text-md font-medium text-gray-900 mb-3">Bone Cancer Diagnosis</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <h5 class="text-sm font-medium text-gray-500 mb-2">Primary Bone</h5>
+                <p class="text-gray-900">
+                  {{ request.diagnosisData?.boneType || 'Not specified' }}
+                </p>
+              </div>
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <h5 class="text-sm font-medium text-gray-500 mb-2">Stage</h5>
+                <p class="text-gray-900">
+                  {{ request.diagnosisData?.cancerStage || 'Not specified' }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Affected Bones -->
+          <div class="mb-6" *ngIf="(request.diagnosisData?.affectedBones ?? []).length > 0; else noBones">
+            <h4 class="text-md font-medium text-gray-900 mb-3">Affected Bones</h4>
+            <div class="flex flex-wrap gap-2">
+              <span *ngFor="let bone of request.diagnosisData?.affectedBones ?? []" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                {{ bone }}
+              </span>
+            </div>
+          </div>
+          <ng-template #noBones>
+            <p class="text-gray-500 italic">No specific bones identified</p>
+          </ng-template>
+
+          <!-- Treatments -->
+          <div class="mb-6" *ngIf="(request.diagnosisData?.suggestedTreatments ?? []).length > 0; else noTreatments">
+            <h4 class="text-md font-medium text-gray-900 mb-3 flex items-center">
+              <svg class="w-5 h-5 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              AI Suggested Treatments
+            </h4>
+            <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-100">
+              <div class="flex flex-wrap gap-2">
+                <span *ngFor="let treatment of request.diagnosisData?.suggestedTreatments ?? []" 
+                      class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-indigo-100 text-indigo-800 border border-indigo-200 hover:bg-indigo-200 transition-colors">
+                  <svg class="w-4 h-4 mr-1.5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                  </svg>
+                  {{ treatment }}
+                </span>
+              </div>
+              <p class="text-xs text-indigo-600 mt-2 italic">These treatments were automatically suggested based on the AI diagnosis</p>
+            </div>
+          </div>
+          <ng-template #noTreatments>
+            <p class="text-gray-500 italic">No treatments suggested</p>
+          </ng-template>
+
+          <!-- Notes -->
+          <div *ngIf="request.diagnosisData?.notes" class="mb-6">
+            <h4 class="text-md font-medium text-gray-900 mb-3">Notes</h4>
+            <div class="bg-gray-50 p-4 rounded-lg">
+              <p class="text-gray-900 whitespace-pre-line">{{ request.diagnosisData!.notes }}</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex justify-end space-x-4 mt-6">
+            <button *ngIf="request.status === 'pending'" 
+                    (click)="startReview(request)"
+                    class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+              Start Review
+            </button>
+            <button *ngIf="request.status === 'pending'"
+                    (click)="openEditModal(request)"
+                    class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+              Edit Diagnosis
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Review Modal -->
+  <div *ngIf="showReviewModal && selectedRequest" class="fixed z-10 inset-0 overflow-y-auto">
+    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+        <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+      </div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+      <div class="inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full sm:p-6">
+        <div>
+          <div class="flex items-start justify-between">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">
+              Review Bone Cancer Diagnosis for {{ selectedRequest.patientName }}
+            </h3>
+            <button type="button" (click)="showReviewModal = false" class="bg-white rounded-md text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+              <span class="sr-only">Close</span>
+              <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="mt-4">
+            <form [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+              <div class="space-y-6">
+                <!-- Diagnosis Summary -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <h4 class="text-md font-medium text-gray-900 mb-3">Bone Cancer Diagnosis Summary</h4>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <h5 class="text-sm font-medium text-gray-500 mb-1">Primary Bone</h5>
+                      <p class="text-gray-900">
+                        {{ (selectedRequest.modifiedDiagnosis?.boneType ?? selectedRequest.diagnosisData?.boneType) || 'Not specified' }}
+                      </p>
+                    </div>
+                    <div>
+                      <h5 class="text-sm font-medium text-gray-500 mb-1">Stage</h5>
+                      <p class="text-gray-900">
+                        {{ (selectedRequest.modifiedDiagnosis?.cancerStage ?? selectedRequest.diagnosisData?.cancerStage) || 'Not specified' }}
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <!-- Suggested Treatments in Review Modal -->
+                  <div class="mt-4" *ngIf="(selectedRequest.diagnosisData?.suggestedTreatments ?? []).length > 0">
+                    <h5 class="text-sm font-medium text-gray-500 mb-2">AI Suggested Treatments</h5>
+                    <div class="flex flex-wrap gap-2">
+                      <span *ngFor="let treatment of selectedRequest.diagnosisData?.suggestedTreatments ?? []" 
+                            class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        {{ treatment }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Review Notes -->
+                <div>
+                  <label for="notes" class="block text-sm font-medium text-gray-700">Review Notes</label>
+                  <div class="mt-1">
+                    <textarea id="notes" formControlName="notes" rows="4" class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border border-gray-300 rounded-md" placeholder="Enter your review notes..."></textarea>
+                  </div>
+                  <p class="mt-2 text-sm text-gray-500">These notes will be shared with the patient.</p>
+                </div>
+
+                <!-- Decision -->
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">Decision</label>
+                  <div class="mt-1 space-y-2">
+                    <div class="flex items-center">
+                      <input id="accept" formControlName="decision" type="radio" value="accepted" class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300">
+                      <label for="accept" class="ml-3 block text-sm font-medium text-gray-700">
+                        Accept Diagnosis
+                      </label>
+                    </div>
+                    <div class="flex items-center">
+                      <input id="modify" formControlName="decision" type="radio" value="modified" class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300">
+                      <label for="modify" class="ml-3 block text-sm font-medium text-gray-700">
+                        Modify Diagnosis
+                      </label>
+                    </div>
+                    <div class="flex items-center">
+                      <input id="reject" formControlName="decision" type="radio" value="rejected" class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300">
+                      <label for="reject" class="ml-3 block text-sm font-medium text-gray-700">
+                        Reject Diagnosis
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-5 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-3 sm:grid-flow-row-dense">
+                <button type="submit" [disabled]="!reviewForm.valid" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:col-start-2 sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                  Submit Review
+                </button>
+                <button type="button" (click)="showReviewModal = false" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:col-start-1 sm:text-sm">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Diagnosis Modal -->
+  <div *ngIf="showEditModal && selectedRequest" class="fixed z-10 inset-0 overflow-y-auto">
+    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+        <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+      </div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+      <div class="inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full sm:p-6">
+        <div>
+          <div class="flex items-start justify-between">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">
+              Modify Bone Cancer Diagnosis for {{ selectedRequest.patientName }}
+            </h3>
+            <button type="button" (click)="showEditModal = false" class="bg-white rounded-md text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+              <span class="sr-only">Close</span>
+              <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="mt-4">
+            <form [formGroup]="diagnosisForm" (ngSubmit)="saveModifiedDiagnosis()">
+              <div class="space-y-4">
+                <!-- Current AI Suggested Treatments Display -->
+                <div *ngIf="(selectedRequest.diagnosisData?.suggestedTreatments ?? []).length > 0" class="bg-blue-50 p-4 rounded-lg">
+                  <h4 class="text-md font-medium text-blue-900 mb-3">Current AI Suggested Treatments</h4>
+                  <div class="flex flex-wrap gap-2">
+                    <span *ngFor="let treatment of selectedRequest.diagnosisData?.suggestedTreatments ?? []" 
+                          class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                      {{ treatment }}
+                    </span>
+                  </div>
+                  <p class="text-sm text-blue-600 mt-2">These are the treatments suggested by the AI system. You can modify them below.</p>
+                </div>
+
+                <!-- Bone Type -->
+                <div>
+                  <label for="boneType" class="block text-sm font-medium text-gray-700">Primary Bone Type</label>
+                  <select id="boneType" formControlName="boneType" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                    <option value="">Select bone type</option>
+                    <option *ngFor="let type of boneTypes" [value]="type">{{ type }}</option>
+                  </select>
+                </div>
+
+                <!-- Cancer Stage -->
+                <div>
+                  <label for="cancerStage" class="block text-sm font-medium text-gray-700">Cancer Stage</label>
+                  <select id="cancerStage" formControlName="cancerStage" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                    <option value="">Select cancer stage</option>
+                    <option *ngFor="let stage of cancerStages" [value]="stage">{{ stage }}</option>
+                  </select>
+                </div>
+
+                <!-- Affected Bones -->
+                <div formArrayName="affectedBones">
+                  <label class="block text-sm font-medium text-gray-700">Affected Bones</label>
+                  <div class="mt-1 space-y-2">
+                    <div *ngFor="let bone of affectedBones.controls; let i = index" class="flex items-center space-x-2">
+                      <select [formControlName]="i" class="flex-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                        <option value="">Select bone</option>
+                        <option *ngFor="let option of boneTypes" [value]="option">{{ option }}</option>
+                      </select>
+                      <button type="button" (click)="removeAffectedBone(i)" class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Remove
+                      </button>
+                    </div>
+                    <button type="button" (click)="addAffectedBone()" class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                      Add Affected Bone
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Treatments -->
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">Suggested Treatments</label>
+                  <div class="mt-1 space-y-2">
+                    <div *ngFor="let treatment of treatments.controls; let i = index" class="flex items-center space-x-2">
+                      <select [formControlName]="i" class="flex-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                        <option value="">Select treatment</option>
+                        <option *ngFor="let option of treatmentOptions" [value]="option">{{ option }}</option>
+                      </select>
+                      <button type="button" (click)="removeTreatment(i)" class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Remove
+                      </button>
+                    </div>
+                    <button type="button" (click)="addTreatment()" class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                      Add Treatment
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Notes -->
+                <div>
+                  <label for="notes" class="block text-sm font-medium text-gray-700">Additional Notes</label>
+                  <textarea id="notes" formControlName="notes" rows="3" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"></textarea>
+                </div>
+              </div>
+              <div class="mt-5 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-3 sm:grid-flow-row-dense">
+                <button type="submit" [disabled]="!diagnosisForm.valid" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:col-start-2 sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                  Save Changes to Firebase
+                </button>
+                <button type="button" (click)="showEditModal = false" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:col-start-1 sm:text-sm">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Size Dialog -->
+  <div *ngIf="showScanDialog" 
+       class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50"
+       (click)="closeScanDialog()">
+    <div class="relative max-w-6xl w-full mx-4" (click)="$event.stopPropagation()">
+      <!-- Close Button -->
+      <button 
+        (click)="closeScanDialog()"
+        class="absolute -top-12 right-0 text-white hover:text-red-500 text-3xl transition-colors">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <!-- Zoom Controls -->
+      <div class="absolute -top-12 left-0 flex space-x-2">
+        <button 
+          (click)="zoomOut()"
+          class="px-3 py-1 bg-white bg-opacity-20 text-white rounded hover:bg-opacity-30">
+          <i class="fas fa-search-minus"></i>
+        </button>
+        <button 
+          (click)="resetZoom()"
+          class="px-3 py-1 bg-white bg-opacity-20 text-white rounded hover:bg-opacity-30">
+          <i class="fas fa-sync"></i>
+        </button>
+        <button 
+          (click)="zoomIn()"
+          class="px-3 py-1 bg-white bg-opacity-20 text-white rounded hover:bg-opacity-30">
+          <i class="fas fa-search-plus"></i>
+        </button>
+      </div>
+
+      <!-- Image Container -->
+      <div class="bg-white p-4 rounded-lg shadow-xl overflow-auto max-h-[80vh]">
+        <img 
+          *ngIf="selectedImageUrl" 
+          [src]="selectedImageUrl" 
+          alt="Scan Image" 
+          class="w-full rounded-lg"
+          [style.transform]="'scale(' + zoomLevel + ')'"
+          [style.transform-origin]="'center'"
+        />
+      </div>
+    </div>
+  </div>
+</div>

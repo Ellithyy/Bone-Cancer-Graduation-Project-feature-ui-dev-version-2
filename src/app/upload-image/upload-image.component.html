@@ -1,0 +1,26 @@
+<div class="p-4 max-w-md mx-auto bg-white rounded shadow">
+
+  <!-- اختيار الصورة -->
+  <label class="block mb-2 text-sm font-medium text-gray-700">Choose an image:</label>
+  <input type="file" (change)="onFileSelected($event)" accept="image/*" class="mb-4" />
+
+  <!-- زر الرفع -->
+  <button
+    (click)="uploadImage()"
+    [disabled]="!selectedFile"
+    class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+  >
+    Upload Image
+  </button>
+
+  <!-- تحميل جاري -->
+  <p *ngIf="!selectedFile" class="text-sm text-gray-500 mt-2">No image selected yet.</p>
+
+  <!-- عرض الصورة بعد الرفع -->
+  <div *ngIf="showImage && imageUrl" class="mt-6 text-center">
+    <p class="text-green-600 font-semibold">Image uploaded successfully!</p>
+    <img [src]="imageUrl" alt="Uploaded Image" class="mt-4 max-w-full h-auto rounded border border-gray-300" />
+    <p class="mt-2 text-sm break-all text-gray-600">{{ imageUrl }}</p>
+  </div>
+
+</div>

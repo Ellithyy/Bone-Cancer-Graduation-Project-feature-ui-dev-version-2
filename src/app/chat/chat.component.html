@@ -1,0 +1,100 @@
+<div class="flex h-screen bg-gray-100">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r overflow-y-auto flex flex-col">
+      <div class="p-4 border-b sticky top-0 bg-white z-10">
+        <h2 class="text-lg font-semibold text-gray-700">Patients</h2>
+      </div>
+      <nav class="flex-grow p-2 space-y-1">
+        <button *ngFor="let patient of patients"
+                (click)="selectPatient(patient.id)"
+                [ngClass]="{
+                  'bg-blue-50 text-blue-700 font-medium': selectedPatientId === patient.id,
+                  'text-gray-600': selectedPatientId !== patient.id
+                }"
+                class="w-full flex items-center space-x-3 p-2 rounded-md text-left hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-gray-100">
+          <div class="h-8 w-8 bg-gray-300 rounded-full flex items-center justify-center text-sm font-bold">
+            {{ getNameInitials(patient.name) }}
+          </div>
+          <span class="text-sm truncate">{{ patient.name }}</span>
+        </button>
+      </nav>
+      <div class="p-4 border-t mt-auto sticky bottom-0 bg-white">
+        <button (click)="goBack()" class="w-full justify-start text-gray-600 flex items-center">
+          <i class="fas fa-arrow-left mr-2"></i> Back
+        </button>
+      </div>
+    </aside>
+  
+    <!-- Main Chat Area -->
+    <div class="flex-1 flex flex-col bg-gray-50">
+      <ng-container *ngIf="selectedPatientId; else noPatientSelected">
+        <header class="p-4 border-b bg-white shadow-sm sticky top-0 z-10">
+          <div class="flex items-center space-x-3">
+          <div class="h-9 w-9 bg-gray-300 rounded-full flex items-center justify-center text-sm font-bold">
+            {{ getNameInitials(selectedPatient?.name) }}
+          </div>
+          <div>
+            <p class="font-semibold text-gray-800">{{ selectedPatient?.name }}</p>
+          </div>
+          </div>
+        </header>
+  
+        <main #chatContainer class="flex-grow overflow-y-auto p-4 space-y-4">
+          <p *ngIf="isLoading" class="text-center text-gray-500 py-4">Loading messages...</p>
+          <p *ngIf="error" class="text-center text-red-500 py-4">{{ error }}</p>
+          <p *ngIf="!isLoading && messages.length === 0 && !error" class="text-center text-gray-400 py-4">
+            No messages yet. Start the conversation!
+          </p>
+          
+          <!-- تعديل عرض الرسائل -->
+          <div *ngFor="let msg of messages" 
+               class="flex items-start space-x-2" 
+               [ngClass]="{ 'justify-end': msg.senderId === CURRENT_USER_ID }">
+              
+            <!-- صورة المرسل للرسائل الواردة فقط -->
+            <ng-container *ngIf="msg.senderId !== CURRENT_USER_ID">
+              <div class="h-8 w-8 bg-gray-300 rounded-full flex items-center justify-center text-sm font-bold">
+                {{ getNameInitials(selectedPatient?.name) }}
+              </div>
+            </ng-container>
+            
+            <!-- محتوى الرسالة -->
+            <div [ngClass]="msg.senderId === CURRENT_USER_ID 
+                  ? 'bg-blue-600 text-white rounded-br-none' 
+                  : 'bg-white text-gray-800 border rounded-bl-none'"
+                 class="max-w-xs md:max-w-md lg:max-w-lg p-3 rounded-lg shadow-sm break-words">
+              <p class="text-sm">{{ msg.text }}</p>
+              <p class="text-xs mt-1 opacity-70">
+                {{ msg.timestamp?.toDate() | date:'shortTime' }}
+              </p>
+            </div>
+            
+          </div>
+          
+          <div #messagesEnd></div>
+        </main>
+  
+        <footer class="p-4 border-t bg-white sticky bottom-0">
+          <form (ngSubmit)="sendMessage()" class="flex items-center space-x-2">
+            <input type="text" 
+                   [(ngModel)]="newMessage" 
+                   name="message" 
+                   placeholder="Type your message..."
+                   class="flex-grow px-4 py-2 bg-gray-100 rounded-lg focus:outline-none" 
+                   [disabled]="isSending || isLoading" />
+            <button type="submit" 
+                    [disabled]="!newMessage.trim() || isSending || isLoading"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg disabled:opacity-50">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </footer>
+      </ng-container>
+      
+      <ng-template #noPatientSelected>
+        <div class="flex-1 flex items-center justify-center text-gray-500">
+          <p>Select a patient from the sidebar to start chatting.</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>

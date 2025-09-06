@@ -1,0 +1,149 @@
+/* pending-patient.component.scss */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Custom styles */
+.modified-indicator {
+  color: #ca8a04; /* Tailwind text-yellow-600 */
+  font-size: 0.75rem; /* Tailwind text-xs */
+  margin-left: 0.25rem; /* Tailwind ml-1 */
+}
+
+.no-treatments {
+  color: #6b7280; /* Tailwind text-gray-500 */
+  font-style: italic;
+}
+
+/* Animation for loading spinner */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f3f4f6; /* Tailwind bg-gray-100 */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #9ca3af; /* Tailwind bg-gray-400 */
+  border-radius: 9999px; /* Tailwind rounded-full */
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #6b7280; /* Tailwind bg-gray-500 */
+}
+
+
+/* Custom modal transition */
+.modal-enter {
+  opacity: 0;
+}
+
+.modal-enter-active {
+  opacity: 1;
+  transition: opacity 200ms;
+}
+
+.modal-exit {
+  opacity: 1;
+}
+
+.modal-exit-active {
+  opacity: 0;
+  transition: opacity 200ms;
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  border-radius: 0.375rem; /* Tailwind rounded-md */
+  border-color: #d1d5db; /* Tailwind border-gray-300 */
+.treatment-tag {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0.625rem; /* Tailwind px-2.5 */
+  padding-right: 0.625rem;
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0.625rem; /* Tailwind px-2.5 */
+  padding-right: 0.625rem;
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0.625rem; /* Tailwind px-2.5 */
+  padding-right: 0.625rem;
+  padding-top: 0.125rem; /* Tailwind py-0.5 */
+  padding-bottom: 0.125rem;
+  border-radius: 9999px; /* Tailwind rounded-full */
+  font-size: 0.75rem; /* Tailwind text-xs */
+  font-weight: 500; /* Tailwind font-medium */
+} border-radius: 9999px; /* Tailwind rounded-full */
+  font-size: 0.75rem; /* Tailwind text-xs */
+  font-weight: 500; /* Tailwind font-medium */
+}
+  font-size: 0.75rem; /* Tailwind text-xs */
+  font-weight: 500; /* Tailwind font-medium */
+  background-color: #e0e7ff; /* Tailwind bg-indigo-100 */
+  color: #3730a3; /* Tailwind text-indigo-800 */
+}
+.form-control:focus {
+  border-color: #6366f1; /* Tailwind border-indigo-500 */
+  box-shadow: 0 0 0 1px #6366f1; /* Tailwind ring-indigo-500 */
+}
+}
+
+/* Treatment tags */
+.treatment-tag {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0.625rem;  /* px-2.5 */
+  padding-right: 0.625rem;
+  padding-top: 0.125rem;   /* py-0.5 */
+  padding-bottom: 0.125rem;
+  border-radius: 9999px;   /* rounded-full */
+  font-size: 0.75rem;      /* text-xs */
+  font-weight: 500;        /* font-medium */
+  background-color: #e0e7ff; /* bg-indigo-100 */
+  color: #3730a3;            /* text-indigo-800 */
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0.625rem;  /* px-2.5 */
+  padding-right: 0.625rem;
+  padding-top: 0.125rem;   /* py-0.5 */
+  padding-bottom: 0.125rem;
+  border-radius: 9999px;   /* rounded-full */
+  font-size: 0.75rem;      /* text-xs */
+  font-weight: 500;        /* font-medium */
+}
+
+/* Priority badges */
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0.625rem;  /* px-2.5 */
+  padding-right: 0.625rem;
+  padding-top: 0.125rem;   /* py-0.5 */
+  padding-bottom: 0.125rem;
+  border-radius: 9999px;   /* rounded-full */
+  font-size: 0.75rem;      /* text-xs */
+  font-weight: 500;        /* font-medium */
+}

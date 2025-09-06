@@ -1,0 +1,18 @@
+<div *ngIf="isLoading">Loading diagnosis details...</div>
+
+<div *ngIf="!isLoading && diagnosisData">
+  <h2>🧾 Full Diagnosis History</h2>
+
+  <p><strong>👤 Patient:</strong> {{ diagnosisData?.patientName || 'Unknown' }}</p>
+  <p><strong>🎂 Age:</strong> {{ diagnosisData?.age || 'N/A' }}</p>
+  <p><strong>🧪 Cancer Type:</strong> {{ diagnosisData?.result?.cancerType || 'N/A' }}</p>
+  <p><strong>📊 Stage:</strong> {{ diagnosisData?.result?.cancerStage || 'N/A' }}</p>
+  <p><strong>📍 Location:</strong> {{ diagnosisData?.result?.cancerLocation || 'N/A' }}</p>
+  <p><strong>📈 Confidence:</strong> {{ diagnosisData?.result?.confidence ?? 'N/A' }}</p>
+  <p><strong>📌 Status:</strong> {{ diagnosisData?.status || 'N/A' }}</p>
+  <p><strong>📝 Doctor Notes:</strong> {{ diagnosisData?.doctorNotes || 'None' }}</p>
+
+  <div *ngIf="diagnosisData?.result?.imageUrl">
+    <button (click)="showScanImage(diagnosisData.result.imageUrl)">🖼 View Scan</button>
+  </div>
+</div>

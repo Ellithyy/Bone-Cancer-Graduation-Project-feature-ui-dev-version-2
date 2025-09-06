@@ -1,0 +1,189 @@
+<div class="profile-container">
+  <app-loader [loading]="isLoading || isUploading"></app-loader>
+
+    <div class="profile-card">
+      <div class="profile-header">
+        <h2 class="profile-title">Edit Profile</h2>
+        <p class="profile-subtitle">Update your personal information and preferences</p>
+      </div>
+  
+   <!-- Profile Photo Section -->
+<div class="profile-photo-section">
+  <div class="profile-photo-container" [class.has-photo]="imageUrl">
+    <img *ngIf="imageUrl" [src]="imageUrl" alt="Profile Photo" class="profile-photo">
+    <div *ngIf="!imageUrl" class="profile-photo-placeholder">
+      <i class="fas fa-user"></i>
+    </div>
+    <div class="photo-overlay" (click)="triggerFileInput()">
+      <i class="fas fa-camera"></i>
+      <span>{{ selectedFile ? 'Ready to Upload' : 'Change Photo' }}</span>
+    </div>
+  </div>
+
+  <!-- Hidden File Input -->
+  <input 
+    #fileInput
+    type="file" 
+    accept="image/*"
+    (change)="onFileSelected($event)"
+    class="file-input"
+    style="display: none;"
+  />
+
+  <!-- Upload Button -->
+  <button
+      (click)="uploadImage()"
+  [disabled]="!selectedFile"
+  class="upload-button"
+  >
+    <i class="fas fa-upload"></i> Upload Image
+  </button>
+
+  <!-- Error Message -->
+  <div *ngIf="uploadError" class="upload-error">
+    <i class="fas fa-exclamation-circle"></i> {{ uploadError }}
+  </div>
+
+  <!-- Upload Progress -->
+  <div *ngIf="isUploading" class="upload-progress">
+    <div class="progress-bar" [style.width.%]="uploadProgress"></div>
+    <p class="progress-text">Uploading: {{ uploadProgress | number : '1.0-0' }}%</p>
+  </div>
+
+  <!-- Uploaded Image Message -->
+  <div *ngIf="showImage && imageUrl" class="upload-success text-center mt-4">
+    <p class="text-success">✅ Image uploaded successfully!</p>
+    
+  </div>
+</div>
+
+  
+
+
+
+      <form [formGroup]="profileForm" (ngSubmit)="updateProfile()" class="profile-form">
+        <!-- Two Column Layout for Name Fields -->
+        <div class="form-grid">
+          <!-- First Name -->
+          <div class="form-group">
+            <label class="input-label">First Name</label>
+            <div class="input-container">
+              <input 
+                type="text" 
+                formControlName="firstName"
+                class="form-input"
+                placeholder="John"
+                [class.error]="profileForm.get('firstName')?.invalid && (profileForm.get('firstName')?.dirty || profileForm.get('firstName')?.touched)"
+              />
+              <div 
+                *ngIf="profileForm.get('firstName')?.invalid && (profileForm.get('firstName')?.dirty || profileForm.get('firstName')?.touched)"
+                class="error-message"
+              >
+                {{ profileForm.get('firstName')?.errors?.['required'] ? 'First name is required' : 'First name must be at least 2 characters' }}
+              </div>
+            </div>
+          </div>
+  
+          <!-- Last Name -->
+          <div class="form-group">
+            <label class="input-label">Last Name</label>
+            <div class="input-container">
+              <input 
+                type="text" 
+                formControlName="lastName"
+                class="form-input"
+                placeholder="Doe"
+                [class.error]="profileForm.get('lastName')?.invalid && (profileForm.get('lastName')?.dirty || profileForm.get('lastName')?.touched)"
+              />
+              <div 
+                *ngIf="profileForm.get('lastName')?.invalid && (profileForm.get('lastName')?.dirty || profileForm.get('lastName')?.touched)"
+                class="error-message"
+              >
+                {{ profileForm.get('lastName')?.errors?.['required'] ? 'Last name is required' : 'Last name must be at least 2 characters' }}
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Email -->
+        <div class="form-group full-width">
+          <label class="input-label">Email Address</label>
+          <div class="input-container">
+            <input 
+              type="email" 
+              formControlName="email"
+              class="form-input"
+              placeholder="john.doe@example.com"
+              [class.error]="profileForm.get('email')?.invalid && (profileForm.get('email')?.dirty || profileForm.get('email')?.touched)"
+            />
+            <div 
+              *ngIf="profileForm.get('email')?.invalid && (profileForm.get('email')?.dirty || profileForm.get('email')?.touched)"
+              class="error-message"
+            >
+              {{ profileForm.get('email')?.errors?.['required'] ? 'Email is required' : 'Please enter a valid email address' }}
+            </div>
+          </div>
+        </div>
+  
+        <!-- Mobile Number -->
+        <div class="form-group full-width">
+          <label class="input-label">Mobile Number</label>
+          <div class="input-container">
+            <input 
+              type="tel" 
+              formControlName="mobile"
+              class="form-input"
+              placeholder="+1234567890"
+              [class.error]="profileForm.get('mobile')?.invalid && (profileForm.get('mobile')?.dirty || profileForm.get('mobile')?.touched)"
+            />
+            <div 
+              *ngIf="profileForm.get('mobile')?.invalid && (profileForm.get('mobile')?.dirty || profileForm.get('mobile')?.touched)"
+              class="error-message"
+            >
+              {{ profileForm.get('mobile')?.errors?.['required'] ? 'Mobile number is required' : 'Please enter a valid mobile number' }}
+            </div>
+          </div>
+        </div>
+  
+        <!-- Relative Number -->
+        <div class="form-group full-width">
+          <label class="input-label">Emergency Contact Number</label>
+          <div class="input-container">
+            <input 
+              type="tel" 
+              formControlName="relativeNumber"
+              class="form-input"
+              placeholder="+1234567890"
+              [class.error]="profileForm.get('relativeNumber')?.invalid && (profileForm.get('relativeNumber')?.dirty || profileForm.get('relativeNumber')?.touched)"
+            />
+            <div 
+              *ngIf="profileForm.get('relativeNumber')?.invalid && (profileForm.get('relativeNumber')?.dirty || profileForm.get('relativeNumber')?.touched)"
+              class="error-message"
+            >
+              {{ profileForm.get('relativeNumber')?.errors?.['required'] ? 'Emergency contact number is required' : 'Please enter a valid phone number' }}
+            </div>
+          </div>
+        </div>
+  
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <button 
+            type="submit" 
+            [disabled]="profileForm.invalid || profileForm.pristine || isLoading"
+            class="submit-button"
+          >
+            <svg *ngIf="isLoading" class="button-spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="spinner-circle" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="spinner-path" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span>{{ isLoading ? 'Updating Profile...' : 'Update Profile' }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  
+    <!-- Background Elements -->
+    <div class="grid-pattern"></div>
+    <div class="floating-circle circle-1"></div>
+    <div class="floating-circle circle-2"></div>
+  </div>

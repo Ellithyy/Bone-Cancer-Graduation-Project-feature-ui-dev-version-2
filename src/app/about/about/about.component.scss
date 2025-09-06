@@ -1,0 +1,302 @@
+// Variables
+$primary: #4F46E5; // Indigo
+$primary-dark: #3730A3;
+$primary-light: #818CF8;
+$accent: #F59E0B; // Amber
+$accent-dark: #D97706;
+$accent-light: #FBBF24;
+$dark: #1F2937;
+$light: #ffffff;
+$gray-100: #F3F4F6;
+$gray-200: #E5E7EB;
+$gray-300: #D1D5DB;
+$gray-400: #9CA3AF;
+$gray-500: #6B7280;
+$gray-600: #4B5563;
+$gray-700: #374151;
+$gray-800: #1F2937;
+$gray-900: #111827;
+
+$gradient-1: linear-gradient(135deg, $primary 0%, $primary-dark 100%);
+$gradient-2: linear-gradient(135deg, $accent 0%, $accent-dark 100%);
+$gradient-3: linear-gradient(135deg, $primary-light 0%, $primary 100%);
+$gradient-4: linear-gradient(135deg, $accent-light 0%, $accent 100%);
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin glass-effect {
+  background: rgba($light, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba($primary, 0.1);
+  box-shadow: 0 4px 6px -1px rgba($primary, 0.1), 0 2px 4px -1px rgba($primary, 0.06);
+}
+
+@mixin hover-transform {
+  transition: transform 0.3s ease;
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+// Animations
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+// Base Styles
+:host {
+  display: block;
+  min-height: 100vh;
+  background: $gray-100;
+  color: $gray-800;
+  position: relative;
+  overflow: hidden;
+}
+
+.background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba($primary-light, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba($accent-light, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba($primary, 0.1) 0%, transparent 70%);
+  animation: gradient-shift 20s ease infinite;
+  z-index: 0;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      linear-gradient(45deg, rgba($primary, 0.05) 0%, transparent 50%),
+      linear-gradient(-45deg, rgba($accent, 0.05) 0%, transparent 50%);
+    animation: gradient-shift 15s ease infinite reverse;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      repeating-linear-gradient(
+        45deg,
+        rgba($primary-light, 0.03) 0px,
+        rgba($primary-light, 0.03) 1px,
+        transparent 1px,
+        transparent 10px
+      );
+    animation: gradient-shift 25s ease infinite;
+  }
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+// Typography
+.gradient-text {
+  background: $gradient-1;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: $gradient-1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+  }
+  
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+// Cards
+.card {
+  @include glass-effect;
+  border-radius: 1rem;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  color: $gray-800;
+  
+  &:hover {
+    box-shadow: 0 10px 30px rgba($primary, 0.1);
+    transform: translateY(-5px);
+  }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+// Sections
+section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+  
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Interactive Elements
+button {
+  background: $gradient-1;
+  color: $light;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  
+  &:hover {
+    background: $gradient-3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba($primary, 0.2);
+  }
+}
+
+// Lists
+ul {
+  list-style: none;
+  padding: 0;
+  
+  li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: $gray-700;
+    
+    &::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: $primary;
+    }
+    
+    &:hover {
+      transform: translateX(5px);
+      transition: transform 0.3s ease;
+      color: $primary;
+    }
+  }
+}
+
+// Stats and Metrics
+.stat-card {
+  @include glass-effect;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  text-align: center;
+  @include hover-transform;
+  color: $gray-800;
+  
+  .stat-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    background: $gradient-2;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+// Section Backgrounds
+.section-bg {
+  background: rgba($light, 0.95);
+  border: 1px solid rgba($primary, 0.1);
+  box-shadow: 0 4px 6px -1px rgba($primary, 0.1);
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  section {
+    padding: 2rem 1rem;
+  }
+  
+  .stat-card {
+    margin-bottom: 1rem;
+  }
+}
+
+// Animations
+.hover-effect {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba($primary, 0.1);
+  }
+}
+
+// Custom Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $gray-200;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $primary;
+  border-radius: 4px;
+  
+  &:hover {
+    background: $primary-dark;
+  }
+}

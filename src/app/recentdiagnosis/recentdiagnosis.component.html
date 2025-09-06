@@ -1,0 +1,62 @@
+<div class="diagnoses-container">
+    <div class="section-header">
+      <h2 class="section-title">Recent Diagnoses</h2>
+      <div class="section-actions">
+        <button class="action-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Export
+        </button>
+        <button class="action-btn action-btn--primary">
+          View All
+        </button>
+      </div>
+    </div>
+    
+    <div class="table-container">
+      <table class="diagnoses-table">
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Diagnosis</th>
+            <th>Risk Level</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let diagnosis of recentDiagnoses" class="diagnosis-row">
+            <td>
+              <div class="patient-info">
+                <div class="patient-avatar">
+                  <img [src]="diagnosis.patient.avatar" [alt]="diagnosis.patient.name">
+                </div>
+                <span class="patient-name">{{ diagnosis.patient.name }}</span>
+              </div>
+            </td>
+            <td>{{ diagnosis.date }}</td>
+            <td>{{ diagnosis.diagnosis }}</td>
+            <td>
+              <span class="risk-badge" [ngClass]="'risk-badge--' + diagnosis.riskLevel">
+                {{ diagnosis.riskLevel }}
+              </span>
+            </td>
+            <td>
+              <div class="row-actions">
+                <button class="icon-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+                <button class="btn btn-primary">View Report</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>

@@ -1,0 +1,166 @@
+<div class="flex flex-col min-h-screen bg-gradient-to-b from-gray-50 via-white to-white">
+  <!-- Header -->
+  <header class="p-4 shadow-sm sticky top-0 bg-white z-10 border-b border-gray-200">
+    <div class="container mx-auto flex justify-between items-center">
+      <button class="flex items-center text-blue-600 hover:text-blue-800 transition-colors" (click)="history.back()">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+        </svg>
+        Back
+      </button>
+      <h1 class="text-xl font-semibold text-blue-700 text-center">Upload Patient Scan</h1>
+      <div class="w-16"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow container mx-auto px-4 py-12 flex flex-col space-y-10">
+    <!-- Scan Upload Section -->
+    <section class="bg-white rounded-2xl shadow-xl p-8 border border-gray-200">
+      <!-- Title -->
+      <div class="text-center mb-8">
+        <h2 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          🦴 Bone Cancer AI Scanner
+        </h2>
+        <p class="mt-2 text-gray-600">Advanced Deep Learning Analysis for X-Ray Images</p>
+      </div>
+
+      <!-- Upload Card -->
+      <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 mb-8 border-2 border-dashed border-blue-200 text-center">
+        <svg class="w-16 h-16 mx-auto text-blue-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+        </svg>
+        <input id="xray-upload" type="file" accept="image/*" (change)="onFileChange($event)" [disabled]="isLoading" class="hidden" />
+        <label for="xray-upload" class="cursor-pointer inline-block px-8 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg font-semibold shadow-md hover:shadow-lg transition-all duration-300">
+          📁 Choose X-Ray File
+        </label>
+        <p class="mt-4 text-sm text-gray-500">Supports: JPEG, PNG (Max 10MB)</p>
+      </div>
+
+      <!-- Image Preview -->
+      <div *ngIf="previewUrl" class="mb-8 animate-fade-in">
+        <div class="group relative aspect-square w-full max-w-md mx-auto bg-gray-100 rounded-xl overflow-hidden shadow-lg">
+          <img [src]="previewUrl" alt="X-Ray Preview" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+            <span class="absolute bottom-3 left-3 text-white text-sm">🔍 Click to Zoom</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div *ngIf="isLoading" class="mb-8 space-y-4">
+        <div class="space-y-2">
+          <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-blue-400 to-blue-600 rounded-full transition-all duration-500" [style.width.%]="uploadProgress"></div>
+          </div>
+          <p class="text-center text-sm font-medium text-gray-600">
+            {{ uploadProgress < 100 ? '🚀 Uploading: ' + uploadProgress + '%' : '🔬 Analyzing Image...' }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="mt-8 flex justify-center">
+        <button (click)="handleUploadAndAnalyze()" class="px-10 py-4 bg-gradient-to-r from-purple-500 to-pink-600 text-white rounded-xl font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+          Submit
+        </button>
+      </div>
+
+      <!-- Result Section -->
+      <div *ngIf="result" class="animate-slide-up mt-8">
+        <div class="bg-white rounded-xl p-6 shadow-lg border-l-4" 
+             [class.border-green-500]="result.prediction_label === 'Benign'"
+             [class.border-red-500]="result.prediction_label === 'Malignant'">
+
+          <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+            <span class="text-2xl">{{ result.prediction_label === 'Benign' ? '✅' : '⚠' }}</span>
+            Diagnosis Results
+          </h3>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 bg-gray-50 rounded-lg">
+                <p class="text-sm text-gray-600 mb-1">Prediction Type</p>
+                <p class="text-lg font-semibold">{{ result.prediction_label }}</p>
+              </div>
+              <div class="p-4 bg-gray-50 rounded-lg">
+                <p class="text-sm text-gray-600 mb-1">Confidence Level</p>
+                <p class="text-lg font-semibold text-blue-600">{{ (result.confidence * 100).toFixed(2) }}%</p>
+              </div>
+            </div>
+
+            <!-- Probability Bar -->
+            <div class="space-y-3">
+              <div class="flex justify-between text-sm font-medium">
+                <span class="text-green-600">Benign: {{ (result.probabilities.benign * 100).toFixed(2) }}%</span>
+                <span class="text-red-600">Malignant: {{ (result.probabilities.malignant * 100).toFixed(2) }}%</span>
+              </div>
+              <div class="h-4 bg-gray-200 rounded-full overflow-hidden">
+                <div class="h-full flex">
+                  <div class="bg-green-500 transition-all duration-500" [style.width.%]="result.probabilities.benign * 100"></div>
+                  <div class="bg-red-500 transition-all duration-500" [style.width.%]="result.probabilities.malignant * 100"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-4 text-sm text-gray-500 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zm0 16a3 3 0 01-3-3h6a3 3 0 01-3 3z"/>
+            </svg>
+            AI-assisted analysis - Always consult a medical professional
+          </p>
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div *ngIf="errorMessage" class="mt-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 animate-shake">
+        ⚠ {{ errorMessage }}
+      </div>
+    </section>
+
+    <!-- Patient Info Section -->
+    <section class="bg-white rounded-2xl shadow-xl p-8 border border-gray-200">
+      <h2 class="text-2xl font-semibold text-blue-700 mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-blue-600" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+        </svg>
+        Patient Information
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <label for="patientName" class="block text-sm font-medium text-gray-700">
+            Patient Full Name <span class="text-red-500">*</span>
+          </label>
+          <input id="patientName" [(ngModel)]="patientName" name="patientName" placeholder="e.g., John Doe" required
+                 class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2" />
+        </div>
+
+        <div class="space-y-2">
+          <label for="patientAge" class="block text-sm font-medium text-gray-700">
+            Age <span class="text-red-500">*</span>
+          </label>
+          <input id="patientAge" type="number" [(ngModel)]="patientAge" name="patientAge" placeholder="e.g., 45" required
+                 class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2" />
+        </div>
+      </div>
+
+      <div class="space-y-2 mt-6">
+        <label for="patientPhone" class="block text-sm font-medium text-gray-700">Telephone Number</label>
+        <input id="patientPhone" type="tel" [(ngModel)]="patientPhone" name="patientPhone" placeholder="e.g., +1 555-123-4567"
+               class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2" />
+      </div>
+      <!-- Doctor's Note Section -->
+<div class="space-y-2 mt-6">
+  <label for="doctorNote" class="block text-sm font-medium text-gray-700">
+    Doctor's Note
+  </label>
+  <textarea id="doctorNote" [(ngModel)]="doctorNote" name="doctorNote" rows="4"
+            placeholder="Enter any relevant observations or notes here..."
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 resize-none"></textarea>
+</div>
+
+    </section>
+  </main>
+</div>

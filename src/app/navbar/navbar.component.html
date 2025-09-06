@@ -1,0 +1,339 @@
+<nav class="fixed top-0 left-0 w-full z-50 bg-[#6875E7] backdrop-blur-md shadow-lg h-20 flex items-center">
+  <div class="w-full h-full px-4">
+    <div class="flex items-center justify-between h-full">
+      
+      <!-- Logo - Left Side -->
+      <div class="flex-shrink-0 h-full flex items-center">
+        <div class="logo-container flex items-center space-x-2">
+          <!-- <img src="assets/images/logo.png" alt="BCDS Logo" class="h-12 w-12 object-contain ml-1"> -->
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-left">
+            Bone Cancer Diagnostic System
+          </h1>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="lg:hidden flex items-center">
+        <button (click)="toggleMobileMenu()" class="text-white focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path *ngIf="!showMobileMenu" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            <path *ngIf="showMobileMenu" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Center Links - Desktop -->
+      <div class="hidden lg:flex flex-1 justify-center h-full">
+        <ul class="flex items-center space-x-4 h-full">
+          <!-- Patient Links -->
+         <ng-container *ngIf="isLoggedIn && normalizedUserType === 'patient'">
+            <li class="h-full flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/home" routerLinkActive="active">Home</a>
+            </li>
+             <li class="h-full flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/about">About</a>
+            </li>
+            <li class="h-full flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/news" routerLinkActive="active">Health Care</a>
+            </li>
+            <li class="flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/patients" routerLinkActive="active">Patients</a>
+            </li>
+            <li class="flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/PatientData" routerLinkActive="active">Patient Data</a>
+            </li>
+          <li class="h-full flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/svm" routerLinkActive="active">Diagnosis</a>
+            </li>
+            <li class="flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/doctor-card" routerLinkActive="active">Doctor card</a>
+            </li>
+            <!-- <li class="h-full flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/scanview" routerLinkActive="active">scan view</a>
+            </li> -->
+          </ng-container>
+
+          <!-- Doctor Links -->
+           <ng-container *ngIf="isLoggedIn && normalizedUserType === 'doctor'">
+            <li class="flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/doctorhome" routerLinkActive="active">Home</a>
+            </li>
+            <li class="flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/doctorspage" routerLinkActive="active">doctors</a>
+            </li>
+            <li class="flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/doctorprofile" routerLinkActive="active">Profile</a>
+            </li>
+            <li class="flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/svm" routerLinkActive="active">Diagnosis</a>
+            </li>
+            <li class="flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/pendingpatients" routerLinkActive="active">Pending Patient</a>
+            </li>
+            <li class="flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/recievedDiagnosis" routerLinkActive="active">Reports</a>
+            </li>
+            <li class="flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/doctor-profile-page/:id" routerLinkActive="active">doctor Profile Page</a>
+            </li>
+            <li class="flex items-center">
+              <a class="nav-link px-5 py-3" routerLink="/doctor-card" routerLinkActive="active">Doctor card</a>
+            </li>
+          </ng-container>
+        </ul>
+      </div>
+
+      <!-- Right Section -->
+      <div class="hidden lg:flex items-center space-x-8 ml-auto pr-4">
+        
+        <!-- Notifications -->
+        <div class="relative flex items-center" (click)="toggleNotifications()">
+          <!-- Bell Button -->
+          <button class="notification-bell relative focus:outline-none">
+            <i class="fa-solid fa-bell text-white text-xl"></i>
+            
+            <!-- Badge -->
+            <span *ngIf="unreadCount > 0"
+                  class="notification-badge absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full px-1.5 py-[1px] ring-2 ring-white shadow">
+              {{ unreadCount }}
+            </span>
+          </button>
+
+          <!-- Notification Dropdown -->
+          <div *ngIf="showNotifications" 
+               class="absolute right-0 top-full mt-3 w-72 bg-white shadow-2xl rounded-xl border border-gray-100 z-50
+                      transition-all duration-300 origin-top-right animate-fade-in">
+            
+            <!-- No Notifications -->
+            <div *ngIf="!notifications?.length" class="px-4 py-3 text-gray-500 text-center text-sm">
+              No new notifications
+            </div>
+
+            <!-- Notification Items -->
+            <div *ngFor="let note of notifications; let i = index"
+                 class="group px-4 py-3 border-b last:border-0 hover:bg-gray-50 transition">
+              <p [class.text-gray-400]="note.read" class="text-sm font-medium truncate">{{ note.message }}</p>
+              <div class="flex justify-end gap-3 mt-2 text-xs">
+                <button *ngIf="!note.read" 
+                        class="text-blue-600 hover:text-blue-800 font-medium"
+                        (click)="markAsRead(i); $event.stopPropagation()">
+                  Mark as read
+                </button>
+                <button class="text-red-500 hover:text-red-700 font-medium"
+                        (click)="removeNotification(i); $event.stopPropagation()">
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auth Section -->
+        <div class="flex items-center space-x-4">
+          <ng-container *ngIf="!isLoggedIn">
+            <a class="auth-link px-4 py-2" routerLink="/register">Register</a>
+            <a class="auth-link px-4 py-2" routerLink="/login">Login</a>
+          </ng-container>
+
+          <ng-container *ngIf="isLoggedIn">
+            <!-- Dropdown Trigger -->
+            <div class="relative">
+              <button (click)="showProfileDropdown = !showProfileDropdown" 
+                      class="user-profile flex items-center space-x-2 focus:outline-none"
+                      [attr.aria-expanded]="showProfileDropdown">
+                <img
+                  *ngIf="profileImageUrl"
+                  [src]="profileImageUrl"
+                  alt="Profile"
+                  class="w-10 h-10 rounded-full border-2 border-white shadow-md"
+                />
+                <i *ngIf="!profileImageUrl" class="fa-solid fa-user-circle text-white text-2xl"></i>
+                <span class="username text-white text-lg font-medium">{{ userName }}</span>
+                <svg class="w-4 h-4 text-white transition-transform duration-200" 
+                     [class.rotate-180]="showProfileDropdown"
+                     fill="none" 
+                     stroke="currentColor" 
+                     viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+
+              <!-- Dropdown Menu -->
+              <div *ngIf="showProfileDropdown"
+                   class="absolute right-0 top-full mt-2 w-56 bg-white shadow-xl rounded-xl border border-gray-100 z-50
+                          transition-all duration-200 origin-top-right"
+                   [class]="showProfileDropdown ? 'opacity-100 scale-100' : 'opacity-0 scale-95'">
+
+                <div class="py-2">
+                  <!-- Patient Links -->
+                  <ng-container *ngIf="isLoggedIn && normalizedUserType === 'patient'">
+                    <div class="flex flex-col px-4 space-y-3 py-2">
+                      <a class="flex items-center space-x-2 text-gray-700 hover:text-blue-600" routerLink="/profile" (click)="showProfileDropdown = false">
+                        <i class="far fa-user text-gray-500"></i>
+                        <span>Profile</span>
+                      </a>
+                      <a class="flex items-center space-x-2 text-gray-700 hover:text-blue-600" routerLink="/patients" (click)="showProfileDropdown = false">
+                        <i class="fas fa-user-friends text-gray-500"></i>
+                        <span>Patients</span>
+                      </a>
+                      <a class="flex items-center space-x-2 text-gray-700 hover:text-blue-600" routerLink="/cnn" (click)="showProfileDropdown = false">
+                        <i class="far fa-file-alt text-gray-500"></i>
+                        <span>Start Diagnosis</span>
+                      </a>
+                    </div>
+                  </ng-container>
+
+                  <!-- Doctor Links -->
+                  <ng-container *ngIf="isLoggedIn && normalizedUserType === 'doctor'">
+                    <div class="flex flex-col px-4 space-y-3 py-2">
+                      <a class="flex items-center space-x-2 text-gray-700 hover:text-blue-600" routerLink="/patients" (click)="showProfileDropdown = false">
+                        <i class="fas fa-user-injured text-blue-500"></i>
+                        <span>Patients</span>
+                      </a>
+                      <a class="flex items-center space-x-2 text-gray-700 hover:text-blue-600" routerLink="/doctorprofile" (click)="showProfileDropdown = false">
+                        <i class="fas fa-user-md text-green-500"></i>
+                        <span>Profile</span>
+                      </a>
+                      <a class="flex items-center space-x-2 text-gray-700 hover:text-blue-600" routerLink="/doctordashboard" (click)="showProfileDropdown = false">
+                        <i class="fas fa-chart-line text-purple-500"></i>
+                        <span>Dashboard</span>
+                      </a>
+                      <a class="flex items-center space-x-2 text-gray-700 hover:text-blue-600" routerLink="/recievedDiagnosis" (click)="showProfileDropdown = false">
+                        <i class="fas fa-notes-medical text-red-500"></i>
+                        <span>Reports</span>
+                      </a>
+                    </div>
+                  </ng-container>
+
+                  <div class="border-t border-gray-100 my-2"></div>
+
+                  <!-- Logout Button -->
+                  <div class="px-4">
+                    <button 
+                      (click)="logout()" 
+                      class="flex items-center space-x-2 text-red-600 hover:bg-red-50 w-full rounded-md py-2 px-3 text-left transition-colors duration-150"
+                    >
+                      <i class="fas fa-sign-out-alt"></i>
+                      <span>Log out</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div *ngIf="showMobileMenu" class="lg:hidden bg-[#6875E7] w-full absolute left-0 top-20 shadow-lg z-40">
+      <div class="px-2 pt-2 pb-4 space-y-1">
+        <!-- Patient Links -->
+        <ng-container *ngIf="isLoggedIn && normalizedUserType === 'patient'">
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/home" routerLinkActive="active" (click)="showMobileMenu = false">Home</a>
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/about" (click)="showMobileMenu = false">About</a>
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/patients" routerLinkActive="active" (click)="showMobileMenu = false">Patients</a>
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/svm" routerLinkActive="active" (click)="showMobileMenu = false">Diagnosis</a>
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/news" routerLinkActive="active" (click)="showMobileMenu = false">Health Care</a>
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/scanview" routerLinkActive="active" (click)="showMobileMenu = false">Scan View</a>
+        </ng-container>
+
+        <!-- Doctor Links -->
+        <ng-container *ngIf="isLoggedIn && normalizedUserType === 'doctor'">
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/doctorhome" routerLinkActive="active" (click)="showMobileMenu = false">Home</a>
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/doctorspage" routerLinkActive="active" (click)="showMobileMenu = false">Doctors</a>
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/doctorprofile" routerLinkActive="active" (click)="showMobileMenu = false">Profile</a>
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/svm" routerLinkActive="active" (click)="showMobileMenu = false">Diagnosis</a>
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/doctordashboard" routerLinkActive="active" (click)="showMobileMenu = false">Dashboard</a>
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/recievedDiagnosis" routerLinkActive="active" (click)="showMobileMenu = false">Reports</a>
+        </ng-container>
+
+        <!-- Auth Links for Mobile -->
+        <ng-container *ngIf="!isLoggedIn">
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/register" (click)="showMobileMenu = false">Register</a>
+          <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+             routerLink="/login" (click)="showMobileMenu = false">Login</a>
+        </ng-container>
+
+        <!-- Logged In User Info for Mobile -->
+        <ng-container *ngIf="isLoggedIn">
+          <div class="border-t border-[#5a66d0] pt-2 mt-2">
+            <div class="flex items-center px-3 py-2">
+              <img *ngIf="profileImageUrl" [src]="profileImageUrl" alt="Profile" class="w-8 h-8 rounded-full border-2 border-white mr-2">
+              <i *ngIf="!profileImageUrl" class="fa-solid fa-user-circle text-white text-xl mr-2"></i>
+              <span class="text-white font-medium">{{ userName }}</span>
+            </div>
+            
+            <!-- Patient Mobile Links -->
+            <ng-container *ngIf="normalizedUserType === 'patient'">
+              <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+                 routerLink="/profile" (click)="showMobileMenu = false">Profile</a>
+              <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+                 routerLink="/cnn" (click)="showMobileMenu = false">Results</a>
+            </ng-container>
+
+            <!-- Doctor Mobile Links -->
+            <ng-container *ngIf="normalizedUserType === 'doctor'">
+              <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+                 routerLink="/patients" (click)="showMobileMenu = false">Patients</a>
+              <a class="block px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]" 
+                 routerLink="/doctorprofile" (click)="showMobileMenu = false">Profile</a>
+            </ng-container>
+
+            <!-- Notifications for Mobile -->
+            <div class="relative px-3 py-2">
+              <button class="flex items-center text-white font-medium w-full" (click)="toggleNotifications(); $event.stopPropagation()">
+                <i class="fa-solid fa-bell text-white mr-2"></i>
+                Notifications
+                <span *ngIf="unreadCount > 0" class="ml-2 bg-red-500 text-white text-xs font-bold rounded-full px-2 py-0.5">
+                  {{ unreadCount }}
+                </span>
+              </button>
+              
+              <!-- Notification Dropdown for Mobile -->
+              <div *ngIf="showNotifications" class="mt-2 bg-white rounded-lg shadow-lg">
+                <div *ngIf="!notifications?.length" class="px-4 py-3 text-gray-500 text-center text-sm">
+                  No new notifications
+                </div>
+                <div *ngFor="let note of notifications; let i = index"
+                     class="px-4 py-3 border-b last:border-0 hover:bg-gray-50">
+                  <p [class.text-gray-400]="note.read" class="text-sm font-medium">{{ note.message }}</p>
+                  <div class="flex justify-end gap-3 mt-2 text-xs">
+                    <button *ngIf="!note.read" 
+                            class="text-blue-600 hover:text-blue-800 font-medium"
+                            (click)="markAsRead(i); $event.stopPropagation()">
+                      Mark as read
+                    </button>
+                    <button class="text-red-500 hover:text-red-700 font-medium"
+                            (click)="removeNotification(i); $event.stopPropagation()">
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logout for Mobile -->
+            <button (click)="logout(); showMobileMenu = false" 
+                    class="block w-full text-left px-3 py-2 rounded-md text-white font-medium hover:bg-[#5a66d0]">
+              <i class="fas fa-sign-out-alt mr-2"></i> Log out
+            </button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</nav>

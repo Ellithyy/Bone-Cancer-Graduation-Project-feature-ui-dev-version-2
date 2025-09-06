@@ -1,0 +1,18 @@
+<div *ngIf="isLoading" class="text-center p-4">Loading doctors...</div>
+<div *ngIf="!isLoading && doctors.length === 0" class="text-center p-4">No doctors found.</div>
+<div *ngIf="!isLoading && doctors.length > 0" class="space-y-4">
+  <div *ngFor="let doctor of doctors" class="flex items-center justify-between space-x-4 p-4 border rounded-lg hover:bg-gray-100">
+    <div class="flex items-center space-x-4 cursor-pointer" (click)="openProfile(doctor)">
+      <img [src]="doctor.avatarUrl" alt="{{doctor.name}}" class="w-12 h-12 rounded-full object-cover" />
+      <div>
+        <p class="font-semibold">{{ doctor.name }}</p>
+        <p class="text-sm text-gray-600">{{ doctor.specialty }}</p>
+      </div>
+    </div>
+    <button 
+      (click)="openChat(doctor)" 
+      class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors">
+      Chat
+    </button>
+  </div>
+</div>

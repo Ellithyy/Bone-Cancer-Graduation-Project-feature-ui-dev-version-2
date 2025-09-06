@@ -1,0 +1,90 @@
+// Page styling adjustments
+// Adjusting the page layout for proper alignment
+// 🎨 Variable definitions
+$gradient-start: #f8f8f8;
+$gradient-end: #e0e0ff;
+$overlay-start: rgba(255, 255, 255, 0.2);
+$overlay-end: rgba(0, 0, 0, 0.1);
+$blur-color-1: #6875E7;
+$blur-color-2: #aab2f2;
+$blur-color-3: #cbd0f9;
+$blur-color-4: #e6e9fc;
+$blur-color-5: #d0d6ff;
+$blur-color-6: #b0baff;
+
+// 💻 Body styling
+body {
+margin: 0;
+padding: 0;
+width: 100vw;
+height: 100vh;
+overflow: auto; // تغيير من hidden إلى auto
+position: relative;
+}
+
+// 🌟 Effects container
+.background-container {
+position: fixed;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+overflow: hidden;
+z-index: 0; // changed from -1 to 0 to ensure visibility
+background-color: #f0f0f0; // fallback background color for testing
+
+&::before,
+&::after {
+content: "";
+position: absolute;
+top: 50%;
+left: 50%;
+width: 200%;
+height: 200%;
+background: conic-gradient(
+from 0deg,
+$blur-color-1,
+$blur-color-2,
+$blur-color-3,
+$blur-color-4,
+$blur-color-5,
+$blur-color-6,
+$blur-color-2,
+$blur-color-1
+);
+transform: translate(-50%, -50%);
+animation: rotate 8s linear infinite;
+filter: blur(50px);
+opacity: 0.8;
+}
+
+&::after {
+width: 180%;
+height: 180%;
+animation: rotate-reverse 10s linear infinite;
+opacity: 0.6;
+}
+}
+
+// 🔁 Rotation animations
+@keyframes rotate {
+0% { transform: translate(-50%, -50%) rotate(0deg); }
+100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes rotate-reverse {
+0% { transform: translate(-50%, -50%) rotate(360deg); }
+100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+.content-wrapper {
+position: relative; // Ensure content appears above the background
+z-index: 10; // increased from 1 to 10 to be above background-container
+width: 100%;
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 2rem;
+background: radial-gradient(circle, \$overlay-start, \$overlay-end);
+}

@@ -1,0 +1,191 @@
+
+
+.scan-review {
+height: 100%;
+padding: 24px;
+display: flex;
+flex-direction: column;
+}
+
+.section-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 20px;
+}
+
+.section-title {
+font-size: 18px;
+font-weight: 600;
+color: var(--color-text);
+margin: 0;
+}
+
+.section-actions {
+display: flex;
+align-items: center;
+}
+
+.action-btn {
+display: flex;
+align-items: center;
+gap: 8px;
+padding: 8px 16px;
+background: none;
+border: 1px solid var(--color-border);
+border-radius: 8px;
+font-size: 14px;
+font-weight: 500;
+color: var(--color-text);
+cursor: pointer;
+transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+background-color: var(--color-background-light);
+}
+
+.action-btn--primary {
+background-color: var(--color-primary);
+border-color: var(--color-primary);
+color: white;
+}
+
+.action-btn--primary:hover {
+background-color: var(--color-primary-dark);
+border-color: var(--color-primary-dark);
+}
+
+.scans-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+gap: 16px;
+overflow-y: auto;
+flex: 1;
+}
+
+.scan-card {
+background-color: var(--color-background-light);
+border-radius: 12px;
+overflow: hidden;
+transition: all 0.2s ease;
+height: 100%;
+display: flex;
+flex-direction: column;
+}
+
+.scan-card:hover {
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.scan-image {
+position: relative;
+height: 140px;
+overflow: hidden;
+}
+
+.scan-image img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.scan-status {
+position: absolute;
+top: 10px;
+right: 10px;
+padding: 4px 8px;
+border-radius: 4px;
+font-size: 12px;
+font-weight: 500;
+text-transform: capitalize;
+}
+
+.scan-status--pending {
+background-color: rgba(var(--color-warning-rgb), 0.9);
+color: white;
+}
+
+.scan-status--reviewed {
+background-color: rgba(var(--color-success-rgb), 0.9);
+color: white;
+}
+
+.scan-status--flagged {
+background-color: rgba(var(--color-danger-rgb), 0.9);
+color: white;
+}
+
+.scan-info {
+padding: 16px;
+flex: 1;
+}
+
+.scan-patient {
+font-size: 16px;
+font-weight: 600;
+color: var(--color-text);
+margin: 0 0 8px 0;
+}
+
+.scan-details {
+display: flex;
+flex-direction: column;
+font-size: 14px;
+color: var(--color-text-light);
+}
+
+.scan-date {
+margin-top: 4px;
+font-size: 12px;
+}
+
+.scan-actions {
+padding: 0 16px 16px 16px;
+}
+
+.btn {
+width: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+padding: 8px 16px;
+border-radius: 8px;
+font-size: 14px;
+font-weight: 500;
+cursor: pointer;
+transition: all 0.2s ease;
+border: none;
+}
+
+.btn-primary {
+background-color: var(--color-primary);
+color: white;
+}
+
+.btn-primary:hover {
+background-color: var(--color-primary-dark);
+}
+
+@media (max-width: 576px) {
+.scan-review {
+  padding: 16px;
+}
+
+.section-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.section-actions {
+  width: 100%;
+}
+
+.action-btn {
+  width: 100%;
+  justify-content: center;
+}
+}

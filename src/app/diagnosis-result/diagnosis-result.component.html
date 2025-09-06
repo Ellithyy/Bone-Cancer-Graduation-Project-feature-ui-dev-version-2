@@ -1,0 +1,128 @@
+<div class="background-container "></div> 
+
+<!-- Header -->
+<header class="p-4 shadow-sm sticky top-0 bg-white z-10">
+  <div class="container mx-auto flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-[#6875E7] cursor-pointer" (click)="navigateToDashboard()">
+      OsteoDiagnost - Diagnosis Report
+    </h1>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-grow container content-wrapper mx-auto px-4 py-8 md:py-12 bg-[#F8F8F8]">
+
+  <div class="card max-w-4xl mx-auto shadow-lg rounded-lg bg-white">
+    <div class="card-header bg-[#E0E0E0] rounded-t-lg p-6">
+      <h2 class="text-2xl md:text-3xl text-[#1a1a1a]">Diagnosis Results</h2>
+      <p class="text-gray-600">Report for Scan ID: {{ diagnosisList[0]?.id }}</p>
+    </div>
+
+    <div class="card-content p-6 space-y-6" *ngIf="diagnosisList.length">
+
+      <!-- Patient Info -->
+      <section>
+        <h3 class="text-xl font-semibold text-[#1a1a1a] mb-3 flex items-center">
+          <i class="lucide-user mr-2 text-[#6875E7]"></i> Patient Information
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[#1a1a1a]">
+          <p><strong>Name:</strong> {{ diagnosisList[0]?.patientName }}</p>
+          <p><strong>User ID:</strong> {{ diagnosisList[0]?.userId }}</p>
+          <p><strong>Date:</strong> {{ diagnosisList[0]?.date?.toDate() | date }}</p>
+          <p><strong>Scan Type:</strong> X-Ray</p>
+        </div>
+      </section>
+
+      <hr>
+
+        <!-- Diagnosis Details -->
+       <section>
+  <h3 class="text-xl font-semibold text-gray-700 mb-3 flex items-center">
+    <i class="lucide-file-text mr-2 text-purple-600"></i> Diagnosis Details
+  </h3>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <p class="text-sm font-medium text-gray-500">Result</p>
+      <span [ngClass]="diagnosisList[0]?.result?.cancerType === 'Malignant' ? 'badge-destructive' : 'badge-secondary'">
+        {{ diagnosisList[0]?.result?.cancerType }}
+      </span>
+    </div>
+
+    <div>
+      <p class="text-sm font-medium text-gray-500">Suspected Type</p>
+      <p class="font-medium text-gray-800">{{ diagnosisList[0]?.result?.cancerType }}</p>
+    </div>
+
+    <div>
+      <p class="text-sm font-medium text-gray-500">Suspected Stage</p>
+      <p class="font-medium text-gray-800">{{ diagnosisList[0]?.result?.cancerStage }}</p>
+    </div>
+
+    <div>
+      <p class="text-sm font-medium text-gray-500">Location</p>
+      <p class="font-medium text-gray-800">{{ diagnosisList[0]?.result?.cancerLocation }}</p>
+    </div>
+
+    <div>
+      <p class="text-sm font-medium text-gray-500">AI Confidence</p>
+      <p class="font-medium text-gray-800">
+        {{ diagnosisList[0]?.result?.confidence * 100 | number:'1.1-1' }}%
+      </p>
+    </div>
+  </div>
+
+  <div *ngIf="diagnosisList[0]?.note" class="alert bg-yellow-50 border-yellow-200 mt-4 p-4 rounded-lg flex items-start gap-3">
+    <i class="lucide-lightbulb text-yellow-700 mt-1"></i>
+    <div>
+      <h4 class="text-yellow-800 font-bold mb-1">Important Note</h4>
+      <p class="text-yellow-700">{{ diagnosisList[0]?.note }}</p>
+    </div>
+  </div>
+</section>
+
+
+      <hr>
+
+      <!-- Suggested Treatments -->
+      <section>
+        <h3 class="text-xl font-semibold text-[#1a1a1a] mb-3 flex items-center">
+          <i class="lucide-flask-conical mr-2 text-[#6875E7]"></i> General Treatment Suggestions
+        </h3>
+        <ul class="list-disc list-inside text-[#1a1a1a] text-sm">
+          <li *ngFor="let treatment of diagnosisList[0]?.suggestedTreatments">{{ treatment }}</li>
+        </ul>
+        <p class="text-xs text-[#1a1a1a] mt-2">
+          Disclaimer: These are general suggestions based on the AI analysis. Always consult a doctor.
+        </p>
+      </section>
+
+    </div>
+
+    <!-- Footer Buttons -->
+    <div class="bg-[#F8F8F8] px-6 py-4 flex flex-col sm:flex-row justify-end gap-3 border-t border-[#E0E0E0]">
+
+      <!-- Download Button -->
+      <button
+        class="inline-flex items-center justify-center px-5 py-2 rounded-full shadow-sm bg-gradient-to-r from-[#6875E7] to-[#6875E7] text-white hover:from-[#6875E7] hover:to-[#6875E7] transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#6875E7] active:scale-95"
+        (click)="handleDownloadReport()"
+      >
+        <i class="lucide-download mr-2"></i>
+        Download Report (PDF)
+      </button>
+
+        <!-- Send to Doctor Button -->
+        <button
+          class="inline-flex items-center justify-center px-5 py-2 rounded-full shadow-sm bg-gradient-to-r from-green-500 to-green-700 text-white hover:from-green-600 hover:to-green-800 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-green-300 active:scale-95"
+          (click)="handleSendToDoctor()"
+        >
+          <i class="lucide-send mr-2"></i>
+          Send to Doctor
+        </button>
+
+        <button (click)="navigateToHistory()" class="btn">Back to History</button>
+
+
+    </div>
+  </div>
+</main>

@@ -1,0 +1,35 @@
+<div class="chart-container" [ngClass]="type">
+    <div class="chart-placeholder" [ngStyle]="{height: height + 'px'}">
+      <!-- This is a placeholder for real charts -->
+      <!-- In a real app, this would use Chart.js or D3.js -->
+      <div *ngIf="type === 'pie'" class="pie-placeholder">
+        <div class="pie-segment" style="--percentage: 35%; --color: var(--color-primary);"></div>
+        <div class="pie-segment" style="--percentage: 25%; --color: var(--color-success); --offset: 35%;"></div>
+        <div class="pie-segment" style="--percentage: 40%; --color: var(--color-warning); --offset: 60%;"></div>
+      </div>
+      
+      <div *ngIf="type === 'bar'" class="bar-placeholder">
+        <div class="bar-chart">
+          <div class="bar" *ngFor="let value of dummyData; let i = index" 
+              [style.height.%]="value"
+              [style.background-color]="getBarColor(i)">
+            <span class="bar-value">{{value}}%</span>
+          </div>
+        </div>
+        <div class="bar-labels">
+          <span *ngFor="let label of dummyLabels">{{label}}</span>
+        </div>
+      </div>
+      
+      <div *ngIf="type === 'line'" class="line-placeholder">
+        <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+          <polyline
+            points="0,20 15,15 30,18 45,10 60,16 75,5 90,12 100,8"
+            fill="none"
+            stroke="var(--color-primary)"
+            stroke-width="1.5"
+          ></polyline>
+        </svg>
+      </div>
+    </div>
+  </div>

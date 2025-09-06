@@ -1,0 +1,21 @@
+<div class="stat-card" [ngClass]="'stat-card--' + type">
+    <div class="stat-icon">
+      <ng-content select="[icon]"></ng-content>
+    </div>
+    <div class="stat-content">
+      <div class="stat-value">{{ value }}</div>
+      <div class="stat-label">{{ label }}</div>
+    </div>
+    <div class="stat-trend" *ngIf="trend">
+      <span [ngClass]="trend.direction === 'up' ? 'trend-up' : 'trend-down'">
+        <svg *ngIf="trend.direction === 'up'" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+        <svg *ngIf="trend.direction === 'down'" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+        {{ trend.value }}%
+      </span>
+      <span class="trend-period">{{ trend.period }}</span>
+    </div>
+  </div>

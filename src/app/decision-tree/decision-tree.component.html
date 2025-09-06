@@ -1,0 +1,37 @@
+<div class="decision-tree-container">
+  <h2>Bone Cancer Diagnosis</h2>
+
+  <!-- Image Upload -->
+  <div class="upload-box">
+    <label for="fileUpload" class="custom-upload">
+      <span>Select X-ray Image</span>
+      <input type="file" id="fileUpload" (change)="onFileSelected($event)" hidden />
+    </label>
+  </div>
+
+  <!-- Predict Button -->
+  <button class="predict-btn" (click)="onPredict()" [disabled]="!selectedFile || loading">
+    {{ loading ? 'Analyzing...' : 'Upload & Predict' }}
+  </button>
+
+  <!-- Loading Spinner or Text -->
+  <div *ngIf="loading" class="loading-text">
+    <p>⏳ Processing image and analyzing diagnosis...</p>
+  </div>
+
+  <!-- Error Message -->
+  <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+  <!-- Prediction Result -->
+  <div *ngIf="prediction" class="result-box animate">
+    <h3>Diagnosis Result:</h3>
+    <p
+      [ngClass]="{
+        'benign': prediction === 'benign',
+        'malignant': prediction === 'malignant'
+      }"
+    >
+      {{ prediction | titlecase }}
+    </p>
+  </div>
+</div>

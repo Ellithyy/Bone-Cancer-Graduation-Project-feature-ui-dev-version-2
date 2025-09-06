@@ -1,0 +1,12 @@
+<h2>✅ Reviewed Diagnoses</h2>
+
+<div *ngIf="isLoading">Loading...</div>
+
+<div *ngFor="let diag of diagnoses" class="diagnosis-card">
+  <h3>👤 {{ diag.patientName }}</h3>
+  <p>🧪 {{ diag.result?.cancerType }} | 📍 {{ diag.result?.cancerLocation }}</p>
+  <p>Status: {{ diag.status }}</p>
+  <p>Notes: {{ diag.doctorNotes || 'No notes' }}</p>
+  <p>Confidence: {{ diag.result?.confidence }}</p>
+  <button (click)="viewHistory(diag.id)">📄 View Full History</button>
+</div>

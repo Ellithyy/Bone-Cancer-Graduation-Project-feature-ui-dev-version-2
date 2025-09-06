@@ -1,0 +1,192 @@
+<body class="w-full min-h-screen flex items-center justify-center p-4 relative" style="background-color: #6875e7;">
+  <!-- Animated Background Elements -->
+  <div class="absolute inset-0 overflow-hidden z-0">
+    <div class="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full filter blur-3xl animate-float1"></div>
+    <div class="absolute top-1/4 right-0 w-96 h-96 bg-white/15 rounded-full filter blur-3xl animate-float2"></div>
+    <div class="absolute bottom-0 left-1/3 w-80 h-80 bg-white/10 rounded-full filter blur-3xl animate-float3"></div>
+    
+    <!-- Grid overlay -->
+    <div class="absolute inset-0 opacity-10" 
+         style="background-image: linear-gradient(to right, white 1px, transparent 1px), 
+                linear-gradient(to bottom, white 1px, transparent 1px);
+                background-size: 40px 40px;"></div>
+  </div>
+
+  <div class="w-full max-w-[1200px] bg-white/90 backdrop-blur-md rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row z-10 border border-white/20">
+    <!-- Left Section -->
+    <div class="w-full md:w-1/2 p-6 md:p-12 relative">
+      <!-- Floating decorative elements -->
+      <div class="absolute -top-10 -left-10 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
+      <div class="absolute -bottom-8 -right-8 w-40 h-40 bg-white/15 rounded-full blur-xl"></div>
+      
+      <div class="max-w-md mx-auto relative z-10">
+        <h1 class="text-black text-2xl md:text-4xl font-bold mb-2">Create an account </h1>
+        <p class="text-gray-600 mb-6 md:mb-8">
+          Already have an account?
+          <a (click)="goToLoginPage()" class="text-[#6875E7] font-medium hover:underline cursor-pointer">Log in</a>
+        </p>
+      </div>
+      
+      <div class="flex justify-between mb-6 border-b border-gray-200">
+        <button
+          type="button"
+          class="w-1/2 text-center pb-2 font-medium transition-colors"
+          [ngClass]="{
+            'text-[#6875E7] border-b-2 border-[#6875E7]': !isDoctor,
+            'text-gray-500 hover:text-gray-700': isDoctor
+          }"
+          (click)="isDoctor = false"
+        >
+          Patient
+        </button>
+
+        <button
+          type="button"
+          class="w-1/2 text-center pb-2 font-medium transition-colors"
+          [ngClass]="{
+            'text-[#6875E7] border-b-2 border-[#6875E7]': isDoctor,
+            'text-gray-500 hover:text-gray-700': !isDoctor
+          }"
+          (click)="isDoctor = true"
+        >
+          Doctor
+        </button>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="space-y-4 relative z-10">
+        <div class="flex flex-col gap-4">
+          <input type="text" placeholder="Name" formControlName="name" 
+                 class="w-full bg-gray-100/70 text-black rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#6875E7] focus:border-transparent transition-all">
+          <input type="email" placeholder="Email" formControlName="email" 
+                 class="w-full bg-gray-100/70 text-black rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#6875E7] focus:border-transparent transition-all">
+          <input type="password" placeholder="Enter your password" formControlName="password" 
+                 class="w-full bg-gray-100/70 text-black rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#6875E7] focus:border-transparent transition-all">
+          <input type="password" placeholder="Confirm password" formControlName="repassword" 
+                 class="w-full bg-gray-100/70 text-black rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#6875E7] focus:border-transparent transition-all">
+          <input type="date" placeholder="Enter your BirthDate" formControlName="birthdate" 
+                 class="w-full bg-gray-100/70 text-black rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#6875E7] focus:border-transparent transition-all">
+        </div>
+
+        <h5 class="font-bold text-gray-900">Gender</h5>
+        <div class="flex flex-row gap-4 mb-4">
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="gender" value="male" formControlName="gender" class="hidden peer">
+            <div class="flex flex-col items-center justify-center p-4 border-2 border-gray-200 rounded-xl transition-all 
+                        peer-checked:border-[#6875E7] peer-checked:bg-[#6875E7]/10 hover:bg-gray-100/50">
+              <svg class="w-8 h-8 mb-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 16C13.866 16 17 12.866 17 9C17 5.13401 13.866 2 10 2C6.13401 2 3 5.13401 3 9C3 12.866 6.13401 16 10 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 22V16M18 19H24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="font-medium text-gray-800">Male</span>
+            </div>
+          </label>
+          
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="gender" value="female" formControlName="gender" class="hidden peer">
+            <div class="flex flex-col items-center justify-center p-4 border-2 border-gray-200 rounded-xl transition-all 
+                        peer-checked:border-[#6875E7] peer-checked:bg-[#6875E7]/10 hover:bg-gray-100/50">
+              <svg class="w-8 h-8 mb-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 16C15.866 16 19 12.866 19 9C19 5.13401 15.866 2 12 2C8.13401 2 5 5.13401 5 9C5 12.866 8.13401 16 12 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 16V22M9 19H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="font-medium text-gray-800">Female</span>
+            </div>
+          </label>
+        </div>
+
+        <input type="tel" placeholder="Phone Number" formControlName="mobile" 
+               class="w-full bg-gray-100/70 text-black rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#6875E7] focus:border-transparent transition-all">
+        <input type="tel" *ngIf="!isDoctor" placeholder="Relative Number" formControlName="relativeNumber" 
+               class="w-full bg-gray-100/70 text-black rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#6875E7] focus:border-transparent transition-all">
+        <input type="text" *ngIf="isDoctor" placeholder="Medical Card" formControlName="medicalCard" 
+               class="w-full bg-gray-100/70 text-black rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#6875E7] focus:border-transparent transition-all">
+        
+        <label class="flex items-center space-x-2 cursor-pointer">
+          <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-[#6875E7] focus:ring-[#6875E7]">
+          <span class="text-gray-600">I agree to the <a href="#" class="text-[#6875E7] hover:underline">Terms & Conditions</a></span>
+        </label>
+
+        <button type="submit" 
+                class="w-full bg-[#6875E7] text-white rounded-xl p-3 font-medium hover:bg-[#5a6ad8] transition-all shadow-md hover:shadow-lg active:scale-95">
+          Create account →
+        </button>
+
+        <div class="relative my-6">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-gray-300"></div>
+          </div>
+          <div class="relative flex justify-center text-sm">
+            <span class="px-2 bg-white text-gray-500">Or log in with</span>
+          </div>
+        </div>
+
+        <div class="flex justify-center items-center">
+          <button type="button" 
+                  class="w-full md:w-1/2 flex items-center justify-center gap-2 bg-gray-100 rounded-lg p-3 hover:bg-gray-200 transition-colors border border-gray-200">
+            <svg class="w-5 h-5" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z"/>
+            </svg>
+            <span>Google</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right Section - Bone Cancer Image -->
+    <div class="w-full md:w-1/2 relative flex items-center justify-center min-h-[400px] bg-cover bg-center" 
+         style="background-image: url('https://t3.ftcdn.net/jpg/12/61/80/46/360_F_1261804607_aPzz5THfXZVvypEaq6GgJ39NTGeMlQu0.jpg')">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#6875E7]/90 to-[#6875E7]/70"></div>
+      <div class="absolute inset-0 bg-noise opacity-10"></div>
+      
+      <div class="text-center relative z-10 px-6">
+        <h2 class="text-3xl font-bold text-white mb-4">Bone Cancer Awareness</h2>
+        <p class="text-white/90 max-w-md mx-auto">Early detection saves lives. Our advanced diagnostic tools help identify potential issues for timely treatment.</p>
+      </div>
+      
+      
+    </div>
+  </div>
+  
+
+  <!-- Styles -->
+  <style>
+    .bg-noise {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noiseFilter)' opacity='0.2'/%3E%3C/svg%3E");
+    }
+    
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-50px, -30px); }
+    }
+    
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(40px, 20px); }
+    }
+    
+    @keyframes float3 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-20px, 40px); }
+    }
+    
+    .animate-float1 { animation: float1 8s ease-in-out infinite; }
+    .animate-float2 { animation: float2 10s ease-in-out infinite; }
+    .animate-float3 { animation: float3 12s ease-in-out infinite; }
+    
+    /* Gender selection styles */
+    .peer:checked + div svg {
+      stroke: #6875E7;
+      path {
+        stroke: #6875E7;
+      }
+    }
+    
+    .peer:checked + div span {
+      color: #6875E7;
+    }
+    
+    .peer:focus-visible + div {
+      box-shadow: 0 0 0 2px #6875E7;
+    }
+  </style>
+</body>

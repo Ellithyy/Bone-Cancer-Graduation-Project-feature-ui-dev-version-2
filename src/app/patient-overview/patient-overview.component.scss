@@ -1,0 +1,64 @@
+
+    .patient-overview {
+      padding: 24px;
+      height: 100%;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-text);
+      margin: 0;
+    }
+    
+    .section-actions {
+      display: flex;
+      align-items: center;
+    }
+    
+    .date-selector {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      background-color: var(--color-background-light);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--color-text);
+      cursor: pointer;
+    }
+    
+    .date-selector svg {
+      margin-left: 8px;
+      color: var(--color-text-light);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      height: calc(100% - 60px);
+    }
+    
+    @media (max-width: 1200px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .patient-overview {
+        padding: 16px;
+      }
+    }
+  

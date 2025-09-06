@@ -1,0 +1,32 @@
+<div class="notifications-container">
+    <h2>Notifications</h2>
+    
+    <div *ngIf="isLoading" class="loading">
+      <div class="spinner"></div>
+      Loading notifications...
+    </div>
+  
+    <div *ngIf="!isLoading && notifications.length === 0" class="empty-state">
+      No notifications found
+    </div>
+  
+    <div class="notification-list">
+      <div *ngFor="let notification of notifications" 
+           class="notification-card" 
+           [class.unread]="!notification.read"
+           (click)="markAsRead(notification)">
+        
+        <div class="notification-header">
+          <h3>{{ notification.title }}</h3>
+          <span class="time">{{ formatDate(notification.createdAt) }}</span>
+        </div>
+        
+        <p class="message">{{ notification.message }}</p>
+        
+        <div class="notification-footer">
+          <span class="type-badge">{{ notification.type }}</span>
+          <span *ngIf="!notification.read" class="unread-badge">NEW</span>
+        </div>
+      </div>
+    </div>
+  </div>

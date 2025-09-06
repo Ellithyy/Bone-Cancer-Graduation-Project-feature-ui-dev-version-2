@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global styles */
+:root {
+    /* Color system */
+    --primary: #1976D2;
+    --primary-light: #42A5F5;
+    --primary-dark: #0D47A1;
+    
+    --secondary: #26A69A;
+    --secondary-light: #4DB6AC;
+    --secondary-dark: #00796B;
+    
+    --accent: #FFC107;
+    --accent-light: #FFD54F;
+    --accent-dark: #FFA000;
+    
+    --success: #4CAF50;
+    --success-light: #81C784;
+    --success-dark: #2E7D32;
+    
+    --warning: #FF9800;
+    --warning-light: #FFB74D;
+    --warning-dark: #F57C00;
+    
+    --error: #F44336;
+    --error-light: #E57373;
+    --error-dark: #C62828;
+    
+    --neutral-100: #F5F7FA;
+    --neutral-200: #E4E7EB;
+    --neutral-300: #CBD2D9;
+    --neutral-400: #9AA5B1;
+    --neutral-500: #7B8794;
+    --neutral-600: #616E7C;
+    --neutral-700: #52606D;
+    --neutral-800: #3E4C59;
+    --neutral-900: #1F2933;
+    
+    /* Spacing system (8px) */
+    --space-1: 0.5rem;  /* 8px */
+    --space-2: 1rem;    /* 16px */
+    --space-3: 1.5rem;  /* 24px */
+    --space-4: 2rem;    /* 32px */
+    --space-5: 2.5rem;  /* 40px */
+    --space-6: 3rem;    /* 48px */
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    line-height: 1.5;
+    color: var(--neutral-900);
+    background-color: var(--neutral-100);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: var(--space-2);
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+  }
+  
+  h2 {
+    font-size: 2rem;
+    margin-bottom: var(--space-3);
+  }
+  
+  h3 {
+    font-size: 1.5rem;
+  }
+  
+  p {
+    margin-bottom: var(--space-2);
+  }
+  
+  .section {
+    padding: var(--space-6) var(--space-2);
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-2);
+  }
+  
+  .text-center {
+    text-align: center;
+  }
+  
+  @media (max-width: 768px) {
+    html {
+      font-size: 14px;
+    }
+    
+    .section {
+      padding: var(--space-4) var(--space-2);
+    }
+  }
+  
+  /* Animation utilities */
+  // .fade-in {
+  //   opacity: 0;
+  //   // transition: all 0.5s ease-in;
+  // }
+  
+  // .fade-in.appear {
+  //   opacity: 1;
+  // }
+  
+  // .slide-up {
+  //   opacity: 0;
+  //   transform: translateY(20px);
+  //   // transition: all 0.5s ease-out;
+  // }
+  
+  // .slide-up.appear {
+  //   opacity: 1;
+  //   transform: translateY(0);
+  // }
+
+  :root {
+  /* Color System */
+  --color-primary: #0A5CBA;
+  --color-primary-light: #4285F4;
+  --color-primary-dark: #084492;
+  --color-primary-rgb: 10, 92, 186;
+  
+  --color-secondary: #20B9AD;
+  --color-secondary-light: #30D8CC;
+  --color-secondary-dark: #189A91;
+  --color-secondary-rgb: 32, 185, 173;
+  
+  --color-accent: #805AD5;
+  --color-accent-light: #9F7AEA;
+  --color-accent-dark: #6B46C1;
+  --color-accent-rgb: 128, 90, 213;
+  
+  --color-success: #10B981;
+  --color-success-light: #34D399;
+  --color-success-dark: #059669;
+  --color-success-rgb: 16, 185, 129;
+  
+  --color-warning: #F59E0B;
+  --color-warning-light: #FBBF24;
+  --color-warning-dark: #D97706;
+  --color-warning-rgb: 245, 158, 11;
+  
+  --color-danger: #DC2626;
+  --color-danger-light: #EF4444;
+  --color-danger-dark: #B91C1C;
+  --color-danger-rgb: 220, 38, 38;
+  
+  --color-text: #1A202C;
+  --color-text-light: #718096;
+  --color-text-light-rgb: 113, 128, 150;
+  
+  --color-border: #E2E8F0;
+  --color-background: #F8FAFC;
+  --color-background-light: #F1F5F9;
+}
+
+/* Reset & Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+ 
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-text-light);
+  opacity: 0.5;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text);
+}
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.slide-in {
+  animation: slideIn 0.1s ease-in-out;
+  -webkit-animation: slideIn 0.1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Utility Classes */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-success { color: var(--color-success); }
+.text-warning { color: var(--color-warning); }
+.text-danger { color: var(--color-danger); }
+
+.bg-primary { background-color: var(--color-primary); }
+.bg-secondary { background-color: var(--color-secondary); }
+.bg-success { background-color: var(--color-success); }
+.bg-warning { background-color: var(--color-warning); }
+.bg-danger { background-color: var(--color-danger); }
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.875rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+p {
+  margin-bottom: 1em;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Responsiveness */
+@media (max-width: 1200px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.375rem; }
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+  
+  body {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,36 @@
+<div class="scan-review">
+    <div class="section-header">
+      <h2 class="section-title">Scan Review</h2>
+      <div class="section-actions">
+        <button class="action-btn action-btn--primary">
+          Upload New Scan
+        </button>
+      </div>
+    </div>
+    
+    <div class="scans-grid">
+      <div class="scan-card" *ngFor="let scan of recentScans">
+        <div class="scan-image">
+          <img [src]="scan.thumbnail" [alt]="scan.patientName + ' scan'">
+          <div class="scan-status" [ngClass]="'scan-status--' + scan.status">
+            {{ scan.status }}
+          </div>
+        </div>
+        <div class="scan-info">
+          <h3 class="scan-patient">{{ scan.patientName }}</h3>
+          <div class="scan-details">
+            <span>{{ scan.scanType }}</span>
+            <span class="scan-date">{{ scan.date }}</span>
+          </div>
+        </div>
+        <div class="scan-actions">
+          <button class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            Analyze Scan
+          </button>
+        </div>
+      </div>
+    </div>
+    </div>

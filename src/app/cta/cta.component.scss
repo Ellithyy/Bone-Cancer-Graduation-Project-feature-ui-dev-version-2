@@ -1,0 +1,146 @@
+.section {
+    padding: var(--space-6) var(--space-2);
+    background-color: var(--neutral-100);
+  }
+  
+  .cta-container {
+    display: flex;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    
+    @media (max-width: 992px) {
+      flex-direction: column;
+    }
+  }
+  
+  .cta-content {
+    flex: 1;
+    padding: var(--space-4);
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    
+    @media (max-width: 992px) {
+      width: 100%;
+    }
+  }
+  
+  .cta-content h2 {
+    margin-bottom: var(--space-3);
+    font-size: 2rem;
+  }
+  
+  .cta-content p {
+    margin-bottom: var(--space-3);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  
+  .features-list {
+    margin-top: var(--space-4);
+  }
+  
+  .feature-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--space-2);
+  }
+  
+  .feature-icon {
+    margin-right: var(--space-1);
+    color: var(--accent);
+  }
+  
+  .cta-form {
+    flex: 1;
+    padding: var(--space-4);
+    background-color: white;
+    
+    @media (max-width: 992px) {
+      width: 100%;
+    }
+  }
+  
+  .cta-form h3 {
+    margin-bottom: var(--space-3);
+    text-align: center;
+    color: var(--neutral-900);
+  }
+  
+  .form-group {
+    margin-bottom: var(--space-2);
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: var(--neutral-800);
+  }
+  
+  .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--neutral-300);
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    
+    &:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+    }
+  }
+  
+  .btn {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: 4px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    border: none;
+  }
+  
+  .btn-primary {
+    background-color: var(--primary);
+    color: white;
+    
+    &:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+  }
+  
+  .btn-block {
+    width: 100%;
+    margin-top: var(--space-3);
+    padding: 12px;
+  }
+  
+  .privacy-note {
+    margin-top: var(--space-2);
+    font-size: 0.875rem;
+    text-align: center;
+    color: var(--neutral-600);
+  }
+  
+  .privacy-note a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+  
+  // Animation classes
+  .fade-in {
+    opacity: 0;
+    transition: all 0.5s ease-in;
+    
+    &.appear {
+      opacity: 1;
+    }
+  }

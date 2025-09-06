@@ -1,0 +1,84 @@
+$blur-color-1: #6875E7;
+$blur-color-2: #aab2f2;
+$blur-color-3: #c3c9f9;
+$blur-color-4: #d6dbfa;
+$blur-color-5: #e9ecfc;
+$blur-color-6: #f5f6fe;
+
+/* Enhanced background effects */
+.background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 0;
+  background: linear-gradient(135deg, #f8f8f8 0%, #e0e0ff 100%);
+  
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+      from 0deg,
+      $blur-color-1,
+      $blur-color-2,
+      $blur-color-3,
+      $blur-color-4,
+      $blur-color-5,
+      $blur-color-6,
+      $blur-color-2,
+      $blur-color-1
+    );
+    transform: translate(-50%, -50%);
+    animation: rotate 15s linear infinite;
+    filter: blur(70px);
+    opacity: 0.5;
+  }
+
+  &::after {
+    width: 180%;
+    height: 180%;
+    animation: rotate-reverse 20s linear infinite;
+    opacity: 0.4;
+    filter: blur(90px);
+  }
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Content wrapper enhancements */
+.content-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.2) 0%, rgba(0,0,0,0.05) 100%);
+}
+
+/* Animation for feature cards */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Add this to your feature card class for subtle floating effect */
+.feature-card:hover {
+  animation: float 3s ease-in-out infinite;
+}

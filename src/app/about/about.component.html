@@ -1,0 +1,246 @@
+<div class="background-container"></div> <!-- الخلفية المتحركة -->
+<div class="content-wrapper py-20 px-4">
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-32">
+    
+    <!-- Welcome Section -->
+    <section id="welcome" class="scroll-mt-20">
+      <h2 class="text-4xl font-bold mb-8 gradient-text">Welcome to Our Bone Cancer Detection System</h2>
+      <div class="section-bg py-20 px-4 rounded-2xl p-8 hover-effect">
+        <p class="text-xl leading-relaxed mb-6 text-gray-700">
+          This system uses advanced AI to help you detect bone cancer accurately and efficiently. Please follow the instructions below to use each feature effectively.
+        </p>
+        <div class="flex justify-center mt-8">
+          <button class="px-6 py-3 rounded-lg hover-effect" (click)="navigateToPatients()">
+            Get Started
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step-by-Step Guide -->
+    <section id="guide" class="scroll-mt-20">
+      <h2 class="text-4xl font-bold mb-8 gradient-text">How to Use the System</h2>
+      <div class="card-grid">
+
+        <!-- Upload Scan -->
+        <div class="card hover-effect">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 text-primary">
+              <span class="text-2xl">1</span>
+            </div>
+            <h3 class="text-2xl font-semibold text-primary">Upload Your Scan</h3>
+          </div>
+          <p class="text-dark/90 mb-4">Start by uploading a clear bone X-ray image in the Upload Scan section. Accepted formats are JPG and PNG.</p>
+          <ul class="list-disc">
+            <li>Go to the Diagnosis section</li>
+            <li>Select your scan file</li>
+            <li>Click on "Analyze"</li>
+          </ul>
+        </div>
+
+        <!-- View Diagnosis -->
+        <div class="card hover-effect">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 text-primary">
+              <span class="text-2xl">2</span>
+            </div>
+            <h3 class="text-2xl font-semibold text-primary">View Diagnosis Result</h3>
+          </div>
+          <p class="text-dark/90 mb-4">After analysis, the AI will display whether the case is likely benign or malignant, along with confidence scores.</p>
+          <ul class="list-disc">
+            <li>Check the predicted result</li>
+            <li>Review suggested treatment options</li>
+            <li>Download or share the result if needed</li>
+          </ul>
+        </div>
+
+        <!-- Connect with Doctor -->
+        <div class="card hover-effect">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 text-primary">
+              <span class="text-2xl">3</span>
+            </div>
+            <h3 class="text-2xl font-semibold text-primary">Connect with a Doctor</h3>
+          </div>
+          <p class="text-dark/90 mb-4">Need a second opinion? Use our built-in feature to send your diagnosis to a specialist for review.</p>
+          <ul class="list-disc">
+            <li>Navigate to the "Connect with Doctor" page</li>
+            <li>Select a doctor from the list</li>
+            <li>Click "Send Diagnosis"</li>
+          </ul>
+        </div>
+
+        <!-- Track History -->
+        <div class="card hover-effect">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 text-primary">
+              <span class="text-2xl">4</span>
+            </div>
+            <h3 class="text-2xl font-semibold text-primary">Track Your Diagnosis History</h3>
+          </div>
+          <p class="text-dark/90 mb-4">You can always go back and view your previous scans and results in the History section.</p>
+        </div>
+
+        <!-- Security & Support -->
+        <div class="card hover-effect">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4 text-primary">
+              <span class="text-2xl">5</span>
+            </div>
+            <h3 class="text-2xl font-semibold text-primary">Data Privacy & Support</h3>
+          </div>
+          <p class="text-dark/90 mb-4">Your data is encrypted and securely stored. For any assistance, visit our Support page or contact our team.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="scroll-mt-20">
+      <h2 class="text-4xl font-bold mb-8 gradient-text">Our Mission & Purpose</h2>
+      <div class="section-bg py-20 px-4 rounded-2xl p-8 hover-effect">
+        <p class="text-xl leading-relaxed mb-6 text-gray-700">
+          Our mission is to revolutionize early bone cancer detection through artificial intelligence, making accurate diagnosis accessible to healthcare providers worldwide. We are committed to leveraging cutting-edge technology to improve patient outcomes and reduce the burden on healthcare systems.
+        </p>
+        <div class="grid md:grid-cols-3 gap-8 mt-12">
+          <div class="text-center hover-effect">
+            <h4 class="text-xl font-semibold mb-3 text-primary">Advanced AI Technology</h4>
+            <p class="text-gray-600">Utilizing state-of-the-art machine learning algorithms and deep neural networks to analyze bone scans with exceptional precision and reliability.</p>
+          </div>
+          <div class="text-center hover-effect">
+            <h4 class="text-xl font-semibold mb-3 text-primary">Comprehensive Analysis</h4>
+            <p class="text-gray-600">Providing detailed insights and comprehensive reports that help healthcare professionals make informed decisions about patient care.</p>
+          </div>
+          <div class="text-center hover-effect">
+            <h4 class="text-xl font-semibold mb-3 text-primary">Global Accessibility</h4>
+            <p class="text-gray-600">Making advanced bone cancer detection technology available to healthcare providers worldwide, regardless of their location or resources.</p>
+          </div>
+        </div>
+        <div class="mt-12 text-center">
+          <p class="text-lg text-gray-700 italic">
+            "Empowering healthcare professionals with AI-driven insights to transform bone cancer detection and improve patient outcomes worldwide."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Technology Section -->
+    <section id="ai" class="scroll-mt-20">
+      <h2 class="text-4xl font-bold mb-8 gradient-text">How Our AI Works</h2>
+      <div class="space-y-12">
+        <!-- AI Model Training -->
+        <div class="section-bg py-20 px-4 rounded-2xl p-8 hover-effect">
+          <h3 class="text-2xl font-semibold mb-4 text-primary">AI Model Training & Datasets</h3>
+          <p class="mb-6 text-gray-700">
+            Our deep learning models are trained on a comprehensive dataset of over 100,000 annotated X-ray images, validated by leading oncologists and radiologists.
+          </p>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-lg hover-effect shadow-sm">
+              <h4 class="font-semibold mb-2 text-primary">Training Process</h4>
+              <ul class="list-disc">
+                <li>Multi-stage deep learning architecture</li>
+                <li>Transfer learning from established models</li>
+                <li>Continuous model refinement</li>
+              </ul>
+            </div>
+            <div class="bg-white p-6 rounded-lg hover-effect shadow-sm">
+              <h4 class="font-semibold mb-2 text-primary">Dataset Composition</h4>
+              <ul class="list-disc">
+                <li>Diverse patient demographics</li>
+                <li>Multiple cancer types and stages</li>
+                <li>Various imaging conditions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Ethics Section -->
+    <section id="security" class="scroll-mt-20">
+      <h2 class="text-4xl font-bold mb-8 gradient-text">Data Security & Ethics</h2>
+      <div class="section-bg py-20 px-4 rounded-2xl p-8 hover-effect">
+        <h3 class="text-2xl font-semibold mb-4 text-primary">Our Ethical Approach</h3>
+        <p class="mb-6 text-gray-700">
+          We adhere to the highest standards of data protection and ethical AI practices, ensuring patient privacy and responsible AI usage.
+        </p>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-white p-6 rounded-lg hover-effect shadow-sm">
+            <h4 class="font-semibold mb-2 text-primary">Security Practices</h4>
+            <ul class="list-disc">
+              <li>Data anonymization</li>
+              <li>End-to-end encryption</li>
+              <li>HIPAA and GDPR compliance</li>
+            </ul>
+          </div>
+          <div class="bg-white p-6 rounded-lg hover-effect shadow-sm">
+            <h4 class="font-semibold mb-2 text-primary">Ethical AI Principles</h4>
+            <ul class="list-disc">
+              <li>Bias mitigation</li>
+              <li>Transparent model decisions</li>
+              <li>Human-in-the-loop systems</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet the Team Section -->
+    <section id="team" class="scroll-mt-20 mt-32">
+      <h2 class="text-4xl font-bold mb-8 gradient-text">Meet the Team</h2>
+      <div class="section-bg py-20 px-4 rounded-2xl p-8">
+        <div class="grid md:grid-cols-4 gap-8">
+          <div class="text-center bg-white p-6 rounded-lg transition-transform duration-300 hover:scale-105 shadow-sm">
+            <img src="assets/images/ahmed.jpg" alt="Ahmed El Sayed" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-primary/20">
+            <h4 class="text-xl font-semibold mb-1 text-primary">Mohamed Elsheikh</h4>
+            
+          </div>
+
+          <div class="text-center bg-white p-6 rounded-lg transition-transform duration-300 hover:scale-105 shadow-sm">
+            <img src="assets/images/nour.jpg" alt="Nourhan Ali" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-primary/20">
+            <h4 class="text-xl font-semibold mb-1 text-primary">Nour Sherif</h4>
+            
+          </div>
+
+          <div class="text-center bg-white p-6 rounded-lg transition-transform duration-300 hover:scale-105 shadow-sm">
+            <img src="assets/images/elithy.jpg" alt="Omar Farouk" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-primary/20">
+            <h4 class="text-xl font-semibold mb-1 text-primary">Muhammed Elithy</h4>
+            
+          </div>
+
+          <div class="text-center bg-white p-6 rounded-lg transition-transform duration-300 hover:scale-105 shadow-sm">
+            <img src="assets/images/mekawy.jpg" alt="Sarah Mohamed" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-primary/20">
+            <h4 class="text-xl font-semibold mb-1 text-primary">Mohamed Mekawy</h4>
+           
+          </div>
+
+          <div class="text-center bg-white p-6 rounded-lg transition-transform duration-300 hover:scale-105 shadow-sm">
+            <img src="assets/images/mostafa.jpg" alt="Mahmoud Hassan" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-primary/20">
+            <h4 class="text-xl font-semibold mb-1 text-primary">Mostafa Hany</h4>
+           
+          </div>
+
+          <div class="text-center bg-white p-6 rounded-lg transition-transform duration-300 hover:scale-105 shadow-sm">
+            <img src="assets/images/team/layla.jpg" alt="Layla Ahmed" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-primary/20">
+            <h4 class="text-xl font-semibold mb-1 text-primary">Abd Elrahman Mohamed</h4>
+           
+          </div>
+
+          <div class="text-center bg-white p-6 rounded-lg transition-transform duration-300 hover:scale-105 shadow-sm">
+            <img src="assets/images/team/karim.jpg" alt="Karim Ibrahim" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-primary/20">
+            <h4 class="text-xl font-semibold mb-1 text-primary">Noreen Ehab</h4>
+            
+          </div>
+
+          <div class="text-center bg-white p-6 rounded-lg transition-transform duration-300 hover:scale-105 shadow-sm">
+            <img src="assets/images/team/amira.jpg" alt="Amira Hassan" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-primary/20">
+            <h4 class="text-xl font-semibold mb-1 text-primary">Nourhan Nabil</h4>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>

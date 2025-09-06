@@ -1,0 +1,31 @@
+.upload-error {
+  color: #e74c3c;
+  margin-top: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.upload-progress {
+  margin-top: 10px;
+}
+
+.progress-label {
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: #3498db;
+}
+
+.progress-bar-wrapper {
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 8px;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: #3498db;
+  transition: width 0.3s ease;
+}

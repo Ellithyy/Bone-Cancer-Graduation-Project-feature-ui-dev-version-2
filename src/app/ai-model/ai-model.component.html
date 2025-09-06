@@ -1,0 +1,66 @@
+<div class="ai-model">
+    <div class="section-header">
+      <h2 class="section-title">AI Model Summary</h2>
+      <div class="section-actions">
+        <button class="btn btn-outlined">View Details</button>
+      </div>
+    </div>
+    
+    <div class="ai-stats">
+      <div class="ai-stat-card">
+        <div class="stat-value">1,384</div>
+        <div class="stat-label">Total Diagnoses by AI</div>
+      </div>
+      
+      <div class="ai-stat-card">
+        <div class="accuracy-gauge">
+          <svg viewBox="0 0 100 100" width="100" height="60">
+            <path 
+              d="M10,50 A40,40 0 1,1 90,50" 
+              fill="none" 
+              stroke="#e2e8f0" 
+              stroke-width="10" 
+              stroke-linecap="round">
+            </path>
+            <path 
+              d="M10,50 A40,40 0 1,1 90,50" 
+              fill="none" 
+              stroke="var(--color-primary)" 
+              stroke-width="10" 
+              stroke-linecap="round"
+              stroke-dasharray="126"
+              stroke-dashoffset="12.6">
+            </path>
+            <text x="50" y="55" text-anchor="middle" font-size="16" font-weight="bold" fill="var(--color-text)">92%</text>
+          </svg>
+        </div>
+        <div class="stat-label">AI Accuracy Rate</div>
+      </div>
+    </div>
+    
+    <div class="ai-models">
+      <div class="model-item">
+        <div class="model-info">
+          <span class="model-name">SVM Classifier</span>
+          <span class="model-accuracy">94.2% Accuracy</span>
+        </div>
+        <div class="model-confidence" style="--confidence: 94%"></div>
+      </div>
+      
+      <div class="model-item">
+        <div class="model-info">
+          <span class="model-name">Random Forest</span>
+          <span class="model-accuracy">92.7% Accuracy</span>
+        </div>
+        <div class="model-confidence" style="--confidence: 93%"></div>
+      </div>
+      
+      <div class="model-item">
+        <div class="model-info">
+          <span class="model-name">Neural Network</span>
+          <span class="model-accuracy">89.5% Accuracy</span>
+        </div>
+        <div class="model-confidence" style="--confidence: 90%"></div>
+      </div>
+    </div>
+  </div>

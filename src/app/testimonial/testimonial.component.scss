@@ -1,0 +1,138 @@
+.section {
+    padding: var(--space-6) var(--space-2);
+  }
+  
+  .subtitle {
+    color: var(--neutral-600);
+    font-size: 1.125rem;
+    margin-bottom: var(--space-4);
+  }
+  
+  .testimonials-container {
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .testimonial-slider {
+    display: flex;
+    transition: transform 0.5s ease;
+    width: 100%;
+  }
+  
+  .testimonial-slide {
+    min-width: 100%;
+    padding: 0 var(--space-2);
+  }
+  
+  .testimonial-card {
+    padding: var(--space-4);
+    position: relative;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .quote-icon {
+    color: var(--primary-light);
+    opacity: 0.3;
+    margin-bottom: var(--space-2);
+    font-size: 3rem;
+    line-height: 1;
+  }
+  
+  .testimonial-quote {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--neutral-800);
+    font-style: italic;
+    margin-bottom: var(--space-3);
+    
+    @media (max-width: 768px) {
+      font-size: 1rem;
+    }
+  }
+  
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+  }
+  
+  .author-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: var(--space-2);
+    border: 2px solid var(--primary);
+  }
+  
+  .author-info h4 {
+    margin: 0;
+    font-size: 1.125rem;
+    color: var(--neutral-900);
+  }
+  
+  .author-info p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--neutral-600);
+  }
+  
+  .slider-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: var(--space-4);
+  }
+  
+  .slider-arrow {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    padding: var(--space-1);
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    font-size: 1.5rem;
+    
+    &:hover:not(:disabled) {
+      background-color: rgba(25, 118, 210, 0.1);
+    }
+    
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+  
+  .slider-dots {
+    display: flex;
+    gap: 8px;
+    margin: 0 var(--space-2);
+  }
+  
+  .slider-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--neutral-300);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &.active {
+      background-color: var(--primary);
+      transform: scale(1.2);
+    }
+  }
+  
+  // Animation classes
+  .fade-in {
+    opacity: 0;
+    transition: all 0.5s ease-in;
+    
+    &.appear {
+      opacity: 1;
+    }
+  }

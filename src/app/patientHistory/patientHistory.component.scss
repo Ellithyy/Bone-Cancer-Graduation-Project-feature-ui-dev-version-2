@@ -1,0 +1,27 @@
+.card {
+    background-color: white;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+  
+  .card-header, .card-body, .card-footer {
+    padding: 1rem;
+  }
+  .badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+  }
+  .badge-primary {
+    background-color: #007bff;
+    color: white;
+  }
+  .badge-secondary {
+    background-color: #6c757d;
+    color: white;
+  }
+  .badge-outline {
+    border: 1px solid #6c757d;
+    color: #6c757d;
+  }
+  

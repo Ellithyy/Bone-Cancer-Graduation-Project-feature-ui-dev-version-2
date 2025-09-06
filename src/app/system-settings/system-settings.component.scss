@@ -1,0 +1,28 @@
+.rtl {
+  direction: rtl;
+}
+
+/* Custom toggle animation */
+@keyframes toggleSlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+/* Enhanced hover effects */
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* Smooth gradient animations */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+
+/* Add component-specific styles below */

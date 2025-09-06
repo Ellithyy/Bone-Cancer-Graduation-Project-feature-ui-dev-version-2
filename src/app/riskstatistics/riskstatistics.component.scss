@@ -1,0 +1,225 @@
+.risk-statistics {
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0;
+  }
+  
+  .section-actions {
+    display: flex;
+    align-items: center;
+  }
+  
+  .date-selector {
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+    font-size: 13px;
+    background-color: var(--color-background-light);
+    border-radius: 6px;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  
+  .date-selector svg {
+    margin-left: 6px;
+    color: var(--color-text-light);
+  }
+  
+  .chart-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .chart-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .pie-chart {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .pie-segment {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 50%;
+  }
+  
+  .pie-segment--low {
+    background-color: var(--color-success);
+    clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 100%, 50% 100%);
+    transform: rotate(calc(360deg - var(--percentage) * 3.6deg));
+  }
+  
+  .pie-segment--medium {
+    background-color: var(--color-warning);
+    clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 70%, 50% 70%);
+    transform: rotate(calc(360deg - 144deg));
+    -webkit-transform: rotate(calc(360deg - 144deg));
+    -moz-transform: rotate(calc(360deg - 144deg));
+    -ms-transform: rotate(calc(360deg - 144deg));
+    -o-transform: rotate(calc(360deg - 144deg));
+}
+  
+  .pie-segment--high {
+    background-color: var(--color-danger);
+    clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 40%, 50% 40%);
+    transform: rotate(90deg);
+    -webkit-transform: rotate(90deg);
+    -moz-transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+    -o-transform: rotate(90deg);
+}
+  
+  .pie-center {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+  
+  .pie-center span:first-child {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  
+  .pie-center span:last-child {
+    font-size: 14px;
+    color: var(--color-text-light);
+  }
+  
+  .legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .legend-item {
+    display: flex;
+    align-items: center;
+  }
+  
+  .legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    margin-right: 10px;
+  }
+  
+  .legend-color--low {
+    background-color: var(--color-success);
+  }
+  
+  .legend-color--medium {
+    background-color: var(--color-warning);
+  }
+  
+  .legend-color--high {
+    background-color: var(--color-danger);
+  }
+  
+  .legend-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .legend-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+  
+  .legend-value {
+    font-size: 12px;
+    color: var(--color-text-light);
+  }
+  
+  .legend-percentage {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  
+  .trending-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .trending-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 16px;
+    margin-top: 0;
+  }
+  
+  .trend-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 80px;
+    margin-bottom: 8px;
+  }
+  
+  .trend-bar {
+    width: 10px;
+    height: calc(var(--height) * 2px);
+    background-color: var(--color-primary-light);
+    border-radius: 4px 4px 0 0;
+  }
+  
+  .trend-bar--current {
+    background-color: var(--color-primary);
+  }
+  
+  .trend-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--color-text-light);
+  }
+  
+  @media (max-width: 576px) {
+    .risk-statistics {
+      padding: 16px;
+    }
+  }

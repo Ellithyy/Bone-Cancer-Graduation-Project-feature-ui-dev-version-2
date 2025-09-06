@@ -1,0 +1,163 @@
+<div class="doctor-profile-container">
+  <app-loader [loading]="loading || isUploading"></app-loader>
+  <!-- Medical-themed background elements -->
+  <div class="medical-grid"></div>
+  <div class="pulse-circle"></div>
+  <div class="pulse-circle"></div>
+  <div class="pulse-circle"></div>
+
+  <div class="profile-card">
+    <div class="emergency-border"></div>
+    <div class="medical-ribbon"></div>
+
+    <div class="profile-header">
+      <div class="header-icon">
+        <i class="fas fa-user-md"></i>
+      </div>
+      <h2>MEDICAL PROFILE</h2>
+      <p class="subtitle">Update your professional information</p>
+    </div>
+
+    <div class="profile-content">
+      <!-- Profile Image Section -->
+     <div class="image-section">
+  <div class="image-container" [class.has-image]="previewUrl">
+    <img
+      *ngIf="previewUrl"
+      [src]="previewUrl"
+      alt="Profile Image"
+      class="profile-image"
+    />
+    <div *ngIf="!previewUrl" class="placeholder">
+      <i class="fas fa-user-md"></i>
+    </div>
+    <div class="image-overlay" (click)="triggerFileInput()">
+      <i class="fas fa-camera"></i>
+      <span>Update Photo</span>
+    </div>
+  </div>
+
+  <input 
+    #fileInput
+    type="file" 
+    id="profileImage" 
+    (change)="onFileSelected($event)" 
+    accept="image/*"
+    class="file-input"
+  />
+
+  <div *ngIf="uploadError" class="upload-error">
+    {{ uploadError }}
+  </div>
+
+  <div *ngIf="isUploading" class="upload-progress">
+    <div class="progress-bar" [style.width.%]="uploadProgress"></div>
+  </div>
+
+  <!-- ✅ زر الرفع -->
+  <button 
+    class="upload-button"
+    (click)="uploadImage()" 
+    [disabled]="!selectedFile || isUploading"
+  >
+    <i class="fas fa-upload"></i> Upload Image
+  </button>
+</div>
+
+
+      <!-- Professional Information -->
+      <div class="form-section">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">
+              <i class="fas fa-user"></i>
+              FULL NAME
+            </label>
+            <input 
+              type="text" 
+              id="name" 
+              [(ngModel)]="userData.name"
+              placeholder="Dr. John Doe"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">
+              <i class="fas fa-envelope"></i>
+              EMAIL
+            </label>
+            <input 
+              type="email" 
+              id="email" 
+              [(ngModel)]="userData.email" 
+              disabled
+              placeholder="doctor@example.com"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="mobile">
+              <i class="fas fa-phone"></i>
+              MOBILE
+            </label>
+            <input 
+              type="tel" 
+              id="mobile" 
+              [(ngModel)]="userData.mobile"
+              placeholder="+1234567890"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="specialization">
+              <i class="fas fa-stethoscope"></i>
+              SPECIALIZATION
+            </label>
+            <input 
+              type="text" 
+              id="specialization" 
+              [(ngModel)]="userData.specialization"
+              placeholder="Cardiology"
+            >
+          </div>
+        </div>
+
+        <!-- Additional Information -->
+        <div class="form-group full-width">
+          <label for="bio">
+            <i class="fas fa-file-medical"></i>
+            PROFESSIONAL BIO
+          </label>
+          <textarea 
+            id="bio" 
+            [(ngModel)]="userData.bio"
+            placeholder="Brief description of your medical expertise and experience..."
+            rows="4"
+          ></textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button 
+            class="save-btn primary" 
+            (click)="submitProfile()" 
+            [disabled]="loading"
+          >
+            <i class="fas fa-save"></i>
+            <span>{{ loading ? 'SAVING...' : 'SAVE CHANGES' }}</span>
+            <div class="loading-spinner" *ngIf="loading"></div>
+          </button>
+
+          <button 
+            class="save-btn secondary" 
+            (click)="uploadImage()" 
+            [disabled]="!selectedFile || loading"
+          >
+            <i class="fas fa-upload"></i>
+            <span>UPLOAD PHOTO</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,79 @@
+.decision-tree-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background: linear-gradient(135deg, #fdfbfb, #ebedee);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+  }
+  
+  .custom-upload {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #4a90e2;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease;
+  }
+  
+  .custom-upload:hover {
+    background: #357ab8;
+  }
+  
+  .predict-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: #34c759;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .predict-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+  
+  .predict-btn:hover:not(:disabled) {
+    background: #28a745;
+  }
+  
+  .error-message {
+    color: #e74c3c;
+    font-weight: bold;
+    margin-top: 15px;
+  }
+  
+  .result-box {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.7s ease;
+  }
+  
+  .result-box p {
+    font-size: 24px;
+    font-weight: bold;
+  }
+  
+  .benign {
+    color: #2ecc71;
+  }
+  
+  .malignant {
+    color: #e74c3c;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }

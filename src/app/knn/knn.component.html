@@ -1,0 +1,19 @@
+<div class="knn-container">
+    <h2>Bone Cancer Diagnosis (KNN)</h2>
+  
+    <input type="file" (change)="onFileSelected($event)" />
+  
+    <button (click)="onPredict()" [disabled]="!selectedFile">Upload & Predict</button>
+  
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+  
+    <div *ngIf="predictionResult" class="result-box animate">
+      <h3>Prediction:</h3>
+      <p [ngClass]="{ 'benign': predictionResult.prediction === 'benign', 'malignant': predictionResult.prediction === 'malignant' }">
+        {{ predictionResult.prediction | titlecase }} (Confidence: {{ predictionResult.confidence | percent:'1.0-2' }})
+      </p>
+    </div>
+  </div>
+  

@@ -1,0 +1,14 @@
+<div class="quick-actions">
+  <div class="section-header">
+    <h2 class="section-title">Quick Actions</h2>
+  </div>
+
+  <div class="actions-list">
+    <button class="action-btn" *ngFor="let action of actions" [style.backgroundColor]="action.bgColor">
+      <div class="action-icon">
+        <i [class]="action.icon"></i>
+      </div>
+      <span class="action-name">{{ action.name }}</span>
+    </button>
+  </div>
+</div>

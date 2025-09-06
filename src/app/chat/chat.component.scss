@@ -1,0 +1,301 @@
+/* Variables */
+$primary-color: #4361ee;
+$primary-color-dark: #3a56d4;
+$background-light: #f5f7fa;
+$background-lighter: #f9fafb;
+$border-color: #e5e7eb;
+$text-color-dark: #1f2937;
+$text-color-muted: #6b7280;
+$green-online: #10b981;
+$font-family: 'Inter', sans-serif;
+
+/* Base Styles */
+:host {
+  display: block;
+  height: 100vh;
+  font-family: $font-family;
+  background-color: $background-light;
+}
+
+/* Chat Container */
+.chat-container {
+  display: flex;
+  height: 100%;
+  font-family: $font-family;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 300px;
+  background-color: white;
+  border-right: 1px solid $border-color;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 1rem;
+
+  .sidebar-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: $text-color-dark;
+    margin-bottom: 1rem;
+  }
+
+  .patient-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    .patient-item {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      margin-bottom: 0.25rem;
+
+      &:hover {
+        background-color: #f3f4f6;
+      }
+
+      .avatar {
+        width: 2.5rem;
+        height: 2.5rem;
+        background-color: $primary-color;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        margin-right: 1rem;
+        flex-shrink: 0;
+      }
+
+      .name {
+        font-weight: 600;
+        color: $text-color-dark;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+}
+
+/* Chat Box */
+.chat-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: $background-lighter;
+  overflow: hidden;
+
+  .chat-header {
+    background-color: white;
+    border-bottom: 1px solid $border-color;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: $primary-color;
+      font-size: 1.25rem;
+      margin-right: 1rem;
+      cursor: pointer;
+      display: block; /* Make back button visible on all screen sizes */
+
+      /* Remove media query hiding */
+      /* @media (max-width: 768px) {
+        display: block;
+      } */
+    }
+
+    .chat-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $text-color-dark;
+      margin: 0;
+    }
+  }
+
+  .messages-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    position: relative;
+    background-image: 
+      radial-gradient(#d1d5db 1px, transparent 1px),
+      radial-gradient(#d1d5db 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+
+    .loading {
+      display: flex;
+      justify-content: center;
+      padding: 1rem;
+      color: $primary-color;
+      font-weight: 600;
+    }
+
+    .error {
+      color: red;
+      padding: 1rem;
+      font-weight: 600;
+    }
+
+    .message {
+      max-width: 75%;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      animation: fadeIn 0.3s ease;
+      position: relative;
+      word-wrap: break-word;
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+
+      &.mine {
+        align-self: flex-end;
+        background-color: $primary-color;
+        color: white;
+        border-bottom-right-radius: 0.25rem;
+
+        .message-time {
+          color: lighten($primary-color, 30%);
+        }
+      }
+
+      &:not(.mine) {
+        align-self: flex-start;
+        background-color: white;
+        border: 1px solid $border-color;
+        border-bottom-left-radius: 0.25rem;
+
+        .message-time {
+          color: $text-color-muted;
+        }
+      }
+
+      .message-bubble {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .message-text {
+        margin-bottom: 0.25rem;
+      }
+
+      .message-time {
+        font-size: 0.75rem;
+        text-align: right;
+      }
+    }
+  }
+
+  .new-message-indicator {
+    position: sticky;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: $primary-color;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    animation: pulse 2s infinite;
+    z-index: 10;
+
+    &:hover {
+      background-color: $primary-color-dark;
+    }
+  }
+
+  .message-input {
+    padding: 1rem;
+    background-color: white;
+    border-top: 1px solid $border-color;
+    display: flex;
+    gap: 0.75rem;
+
+    input {
+      flex: 1;
+      padding: 0.75rem 1.25rem;
+      border-radius: 2rem;
+      border: 1px solid $border-color;
+      outline: none;
+      resize: none;
+      line-height: 1.5;
+      min-height: 3rem;
+      max-height: 8rem;
+      transition: all 0.2s;
+
+      &:focus {
+        border-color: lighten($primary-color, 10%);
+        box-shadow: 0 0 0 2px rgba(72, 149, 239, 0.2);
+      }
+    }
+
+    button {
+      width: 3rem;
+      height: 3rem;
+      background-color: $primary-color;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+
+      &:hover:not(:disabled) {
+        background-color: $primary-color-dark;
+      }
+
+      &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(67, 97, 238, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(67, 97, 238, 0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+  }
+}

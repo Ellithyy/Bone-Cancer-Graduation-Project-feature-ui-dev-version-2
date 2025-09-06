@@ -1,0 +1,102 @@
+<div class="connect-container">
+  <header class="connect-header">
+    <h1><i class="header-icon">👨‍⚕️</i> Connect with Specialists</h1>
+    <p>Find and connect with doctors for your health needs</p>
+  </header>
+
+  <div class="search-filter-container">
+    <div class="search-box">
+      <i class="search-icon">🔍</i>
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="Search by name, specialty or specialization..."
+        class="search-input"
+      />
+    </div>
+
+    <div class="filter-box">
+      <select [(ngModel)]="selectedSpecialty" class="specialty-select">
+        <option value="">All Specialties</option>
+        <option *ngFor="let specialty of specialties" [value]="specialty">
+          {{ specialty }}
+        </option>
+      </select>
+      <i class="select-icon">▼</i>
+    </div>
+  </div>
+
+  <div class="diagnosis-selector">
+    <button class="select-diagnosis-btn" (click)="showDiagnosisDropdown = !showDiagnosisDropdown">
+      {{ selectedDiagnosis?.condition || 'Select diagnosis to share' }}
+      <i class="dropdown-icon">{{ showDiagnosisDropdown ? '▲' : '▼' }}</i>
+    </button>
+
+    <div *ngIf="showDiagnosisDropdown" class="diagnosis-dropdown">
+      <div
+        *ngFor="let diagnosis of diagnoses"
+        class="diagnosis-option"
+        [class.selected]="diagnosis.id === selectedDiagnosis?.id"
+        (click)="selectedDiagnosis = diagnosis; showDiagnosisDropdown = false; patchFormWithDiagnosis()"
+      >
+        <strong>{{ diagnosis.condition }}</strong>
+        <span>{{ diagnosis.createdAt?.toDate() | date:'mediumDate' }}</span>
+      </div>
+      <div *ngIf="diagnoses.length === 0" class="no-diagnoses">
+        No diagnoses available
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading available doctors...</p>
+  </div>
+
+  <div *ngIf="!isLoading && filteredDoctors.length === 0" class="empty-state">
+    <div class="empty-icon">👨‍⚕️</div>
+    <h3>No doctors found</h3>
+    <p>Try adjusting your search criteria or check back later</p>
+  </div>
+
+  <div *ngIf="!isLoading && filteredDoctors.length > 0" class="doctors-grid">
+    <div *ngFor="let doctor of filteredDoctors" class="doctor-card">
+      <div class="doctor-avatar">
+        <img [src]="doctor.avatarUrl" alt="Doctor Avatar" />
+        <div class="rating-badge" *ngIf="doctor.rating">
+          ⭐ {{ doctor.rating.toFixed(1) }}
+        </div>
+      </div>
+
+      <div class="doctor-info">
+        <h3>{{ doctor.name }}</h3>
+        <p class="specialty">{{ doctor.specialty }}</p>
+
+        <div class="specializations" *ngIf="doctor.specialization?.length">
+          <span *ngFor="let spec of doctor.specialization" class="specialization-tag">
+            {{ spec }}
+          </span>
+        </div>
+
+        <div class="meta-info">
+          <p *ngIf="doctor.hospital">
+            <i class="meta-icon">🏥</i> {{ doctor.hospital }}
+          </p>
+          <p *ngIf="doctor.experience">
+            <i class="meta-icon">🕒</i> {{ doctor.experience }}+ years experience
+          </p>
+        </div>
+      </div>
+
+      <button
+        class="connect-btn"
+        (click)="connectWithDoctor(doctor)"
+        [disabled]="isSendingRequest || !selectedDiagnosis"
+        [class.disabled]="isSendingRequest || !selectedDiagnosis"
+      >
+        <span *ngIf="!isSendingRequest">Connect</span>
+        <span *ngIf="isSendingRequest">Sending...</span>
+      </button>
+    </div>
+  </div>
+</div>

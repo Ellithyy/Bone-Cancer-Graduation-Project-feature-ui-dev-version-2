@@ -1,0 +1,239 @@
+<!-- manage-diagnoses.component.html -->
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-600 to-blue-700 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-4">
+          <button class="text-white hover:text-blue-200 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 19-7-7 7-7"/>
+              <path d="M19 12H5"/>
+            </svg>
+          </button>
+          <h1 class="text-xl font-bold text-white">Manage Diagnoses</h1>
+        </div>
+        <button class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 flex items-center space-x-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/>
+            <path d="M12 5v14"/>
+          </svg>
+          <span>Add New</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search and Filter -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex flex-col md:flex-row gap-4 mb-6">
+      <div class="relative flex-1">
+        <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input
+          type="text"
+          placeholder="Search patients or conditions..."
+          [(ngModel)]="searchTerm"
+          class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm"
+        >
+      </div>
+      
+      <div class="relative">
+        <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+        </svg>
+        <select
+          [(ngModel)]="filterCondition"
+          class="pl-10 pr-8 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm appearance-none cursor-pointer w-full"
+        >
+          <option value="All">All Conditions</option>
+          <option value="Benign">Benign</option>
+          <option value="Malignant">Malignant</option>
+          <option value="Pending">Pending</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Diagnosis Cards -->
+    <div class="grid grid-cols-1 gap-4">
+      <div *ngFor="let diagnosis of filteredDiagnoses" class="bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-200 overflow-hidden">
+        <div class="p-5">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <!-- Avatar -->
+              <div class="relative shrink-0">
+                <ng-container *ngIf="diagnosis.avatar; else initials">
+                  <img 
+                    [src]="diagnosis.avatar" 
+                    [alt]="diagnosis.patientName"
+                    class="w-14 h-14 rounded-full object-cover ring-2 ring-gray-100"
+                  >
+                </ng-container>
+                <ng-template #initials>
+                  <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold text-lg shadow-inner">
+                    {{ getInitials(diagnosis.patientName) }}
+                  </div>
+                </ng-template>
+                <div class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-400 border-2 border-white rounded-full"></div>
+              </div>
+
+              <!-- Patient Info -->
+              <div>
+                <h3 class="text-lg font-bold text-gray-900">{{ diagnosis.patientName }}</h3>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <span class="px-3 py-1 rounded-full text-sm font-medium {{ getConditionColor(diagnosis.condition) }}">
+                    {{ diagnosis.condition }}
+                  </span>
+                  <div class="flex items-center text-gray-500 text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                      <line x1="16" x2="16" y1="2" y2="6"/>
+                      <line x1="8" x2="8" y1="2" y2="6"/>
+                      <line x1="3" x2="21" y1="10" y2="10"/>
+                    </svg>
+                    {{ diagnosis.date }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-3">
+              <button
+                (click)="handleInfo(diagnosis)"
+                class="p-3 text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-full transition-all duration-200"
+                title="View Details"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 16v-4"/>
+                  <path d="M12 8h.01"/>
+                </svg>
+              </button>
+              <button
+                (click)="selectedDiagnosis = diagnosis; showDeleteModal = true"
+                class="p-3 text-red-600 hover:text-red-700 hover:bg-red-50 rounded-full transition-all duration-200"
+                title="Delete Diagnosis"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 6h18"/>
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="filteredDiagnoses.length === 0" class="text-center py-12">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-gray-300 mx-auto mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" x2="8" y1="13" y2="13"/>
+        <line x1="16" x2="8" y1="17" y2="17"/>
+        <line x1="10" x2="8" y1="9" y2="9"/>
+      </svg>
+      <h3 class="text-lg font-medium text-gray-600 mb-2">No diagnoses found</h3>
+      <p class="text-gray-500">Try adjusting your search or filter criteria</p>
+    </div>
+  </main>
+
+  <!-- Info Modal -->
+  <div *ngIf="selectedDiagnosis && !showDeleteModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 overflow-hidden">
+      <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-6 text-white">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xl font-bold">Diagnosis Details</h3>
+          <button (click)="selectedDiagnosis = null" class="text-white hover:text-blue-200">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      <div class="p-6 space-y-6">
+        <div class="flex items-center gap-4">
+          <ng-container *ngIf="selectedDiagnosis.avatar; else modalInitials">
+            <img 
+              [src]="selectedDiagnosis.avatar" 
+              [alt]="selectedDiagnosis.patientName"
+              class="w-16 h-16 rounded-full object-cover"
+            >
+          </ng-container>
+          <ng-template #modalInitials>
+            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+              {{ getInitials(selectedDiagnosis.patientName) }}
+            </div>
+          </ng-template>
+          <div>
+            <h4 class="text-lg font-bold text-gray-900">{{ selectedDiagnosis.patientName }}</h4>
+            <p class="text-gray-600">{{ selectedDiagnosis.date }}</p>
+          </div>
+        </div>
+        
+        <div class="space-y-4 pt-4 border-t">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-600 mb-1">Condition</label>
+              <span class="px-3 py-1.5 rounded-full font-medium {{ getConditionColor(selectedDiagnosis.condition) }}">
+                {{ selectedDiagnosis.condition }}
+              </span>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-600 mb-1">Diagnosis Date</label>
+              <p class="text-gray-900">{{ selectedDiagnosis.date }}</p>
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-600 mb-2">Description</label>
+            <p class="text-gray-800 bg-gray-50 p-4 rounded-lg">
+              {{ selectedDiagnosis.description }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div *ngIf="showDeleteModal && selectedDiagnosis" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 overflow-hidden">
+      <div class="p-6">
+        <div class="flex items-center justify-center w-16 h-16 mx-auto bg-red-100 rounded-full mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"/>
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+          </svg>
+        </div>
+        
+        <h3 class="text-xl font-bold text-gray-900 text-center mb-2">Delete Diagnosis</h3>
+        <p class="text-gray-600 text-center mb-6">
+          Are you sure you want to delete the diagnosis for <strong>{{ selectedDiagnosis.patientName }}</strong>? This action cannot be undone.
+        </p>
+        
+        <div class="flex gap-3">
+          <button
+            (click)="showDeleteModal = false; selectedDiagnosis = null"
+            class="flex-1 px-4 py-3 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl font-medium transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            (click)="handleDelete(selectedDiagnosis.id)"
+            class="flex-1 px-4 py-3 text-white bg-red-600 hover:bg-red-700 rounded-xl font-medium transition-colors"
+          >
+            Confirm Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

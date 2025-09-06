@@ -1,0 +1,135 @@
+<div class="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-4 md:p-6">
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
+    <div class="flex flex-col items-center">
+      <div class="animate-spin rounded-full h-16 w-16 border-4 border-t-blue-500 border-r-blue-500 border-b-blue-600 border-l-transparent"></div>
+      <p class="mt-4 text-white font-medium">Loading scan image...</p>
+    </div>
+  </div>
+
+  <div class="max-w-5xl w-full bg-white rounded-xl shadow-xl overflow-hidden border border-gray-200">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white p-4 md:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="p-2 bg-blue-700/30 rounded-lg backdrop-blur-sm">
+          <i class="fas fa-image text-xl"></i>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight">Medical Scan Viewer</h1>
+      </div>
+      <button 
+        (click)="goBack()"
+        class="px-4 py-2.5 bg-white/10 hover:bg-white/20 rounded-lg flex items-center space-x-2 transition-all duration-200 hover:shadow-md backdrop-blur-sm">
+        <i class="fas fa-chevron-left"></i>
+        <span class="font-medium">Back to Results</span>
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="p-4 md:p-6">
+      <ng-container *ngIf="diagnosisImageUrl; else noImage">
+        <div class="flex flex-col items-center space-y-6">
+          <!-- Thumbnail View -->
+          <div class="relative w-full group">
+            <div class="overflow-hidden rounded-xl border-2 border-gray-100 shadow-sm transition-all duration-300 group-hover:shadow-md group-hover:border-blue-100">
+              <img
+                [src]="diagnosisImageUrl"
+                alt="Medical Scan Image"
+                class="w-full h-auto object-contain cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.01]"
+                (click)="openScanDialog()"
+              />
+            </div>
+            <div class="absolute bottom-6 right-6 bg-white/90 text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium shadow-sm flex items-center space-x-1.5 transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+              <i class="fas fa-expand text-blue-600"></i>
+              <span>Click to expand</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap justify-center gap-3 w-full">
+            <button 
+              (click)="openScanDialog()"
+              class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl hover:shadow-md flex items-center space-x-2 transition-all duration-200">
+              <i class="fas fa-expand-arrows-alt"></i>
+              <span class="font-medium">Full Screen View</span>
+            </button>
+            <button 
+              (click)="downloadImage()"
+              class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl hover:shadow-md flex items-center space-x-2 transition-all duration-200">
+              <i class="fas fa-download"></i>
+              <span class="font-medium">Download</span>
+            </button>
+          </div>
+        </div>
+      </ng-container>
+      <ng-template #noImage>
+        <div class="text-center py-12">
+          <div class="mx-auto w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-6">
+            <i class="fas fa-image text-3xl text-gray-400"></i>
+          </div>
+          <h3 class="text-xl font-medium text-gray-700 mb-2">No scan image available</h3>
+          <p class="text-gray-500 max-w-md mx-auto">The requested medical scan image could not be loaded or is not available for viewing.</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<!-- Full Size Dialog -->
+<div *ngIf="showScanDialog" 
+     class="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+     (click)="closeScanDialog()">
+  <div class="relative max-w-7xl w-full mx-auto" (click)="$event.stopPropagation()">
+    <!-- Close Button -->
+    <button 
+      (click)="closeScanDialog()"
+      class="absolute -top-12 right-0 text-white hover:text-red-400 text-3xl transition-colors duration-200 hover:scale-110">
+      <i class="fas fa-times-circle"></i>
+    </button>
+
+    <!-- Toolbar -->
+    <div class="absolute -top-12 left-0 flex items-center space-x-3 bg-black/30 rounded-full px-4 py-2 backdrop-blur-sm">
+      <div class="flex items-center space-x-2 border-r border-gray-600 pr-3">
+        <button 
+          (click)="zoomOut()"
+          class="w-8 h-8 flex items-center justify-center text-white hover:text-blue-400 rounded-full transition-colors duration-200 hover:bg-white/10">
+          <i class="fas fa-search-minus"></i>
+        </button>
+        <span class="text-white text-sm font-medium">{{ (zoomLevel * 100).toFixed(0) }}%</span>
+        <button 
+          (click)="zoomIn()"
+          class="w-8 h-8 flex items-center justify-center text-white hover:text-blue-400 rounded-full transition-colors duration-200 hover:bg-white/10">
+          <i class="fas fa-search-plus"></i>
+        </button>
+      </div>
+      <button 
+        (click)="resetZoom()"
+        class="w-8 h-8 flex items-center justify-center text-white hover:text-blue-400 rounded-full transition-colors duration-200 hover:bg-white/10">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+      <button 
+        (click)="rotateImage()"
+        class="w-8 h-8 flex items-center justify-center text-white hover:text-blue-400 rounded-full transition-colors duration-200 hover:bg-white/10">
+        <i class="fas fa-rotate-right"></i>
+      </button>
+      <button 
+        (click)="downloadImage()"
+        class="w-8 h-8 flex items-center justify-center text-white hover:text-blue-400 rounded-full transition-colors duration-200 hover:bg-white/10">
+        <i class="fas fa-download"></i>
+      </button>
+    </div>
+
+    <!-- Image Container -->
+    <div class="bg-white rounded-xl shadow-2xl overflow-auto max-h-[80vh] md:max-h-[85vh] custom-scrollbar">
+      <img 
+        *ngIf="diagnosisImageUrl" 
+        [src]="diagnosisImageUrl" 
+        alt="Full Screen Scan" 
+        class="block mx-auto rounded-lg transition-transform duration-200"
+        [style.transform]="'scale(' + zoomLevel + ') rotate(' + rotationAngle + 'deg)'"
+        [style.transform-origin]="'center'"
+        [style.max-width]="'100%'"
+        [style.height]="'auto'"
+      />
+    </div>
+  </div>
+</div>

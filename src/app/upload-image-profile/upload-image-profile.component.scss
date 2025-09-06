@@ -1,0 +1,22 @@
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 2rem;
+}
+
+.profile-image {
+  text-align: center;
+  margin-bottom: 20px;
+
+  img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ddd;
+  }
+
+  input {
+    margin-top: 10px;
+  }
+}
